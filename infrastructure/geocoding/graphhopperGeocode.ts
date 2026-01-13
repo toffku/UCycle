@@ -1,0 +1,55 @@
+import { LatLng, RouteOption } from "../../context/RouteContext";
+
+const GRAPHOPPER_API_KEY = "4c523fd9-fee6-45ba-8889-06ef2ed3b0da";
+
+export async function geocodeAddress(query: string): Promise<LatLng | null> {
+  const url = `https://graphhopper.com/api/1/geocode?q=${encodeURIComponent(
+    query
+  )}&limit=1&key=${GRAPHOPPER_API_KEY}`;
+
+  const res = await fetch(url);
+  const data = await res.json();
+
+  if (!data.hits || data.hits.length === 0) return null;
+
+  return {
+    latitude: data.hits[0].point.lat,
+    longitude: data.hits[0].point.lng,
+  };
+}
+
+export async function fetchMultipleRoutes(
+  start: LatLng,
+  end: LatLng
+): Promise<RouteOption[]> {
+  const url =
+    `https://graphhopper.com/api/1/route` +
+    `?point=${start.latitude},${start.longitude}` +
+    `&point=${end.latitude},${end.longitude}` +
+    `&profile=bike` +
+    `&algorithm=alternative_route` +
+    `&alternative_route.max_paths=3` +
+    `&alternative_route.max_weight_factor=1.4` +
+    `&alternative_route.max_share_factor=0.6` +
+    `&points_encoded=false` +
+    `&key=${GRAPHOPPER_API_KEY}`;
+
+  const res = await fetch(url);
+  const data = await res.json();
+
+  if (!Array.isArray(data.paths) || data.paths.length === 0) {
+    console.error("Unexpected GraphHopper response", data);
+    throw new Error("No valid routes returned from GraphHopper");
+  }
+
+  return data.paths.map((path: any, index: number) => ({
+    id: `route-${index}`,
+    path: path.points.coordinates.map(([lng, lat]: number[]) => ({
+      latitude: lat,
+      longitude: lng,
+    })),
+    distance: path.distance,
+    elevationGain: path.ascend,
+    score: 1 / path.distance,
+  }));
+}
