@@ -38,6 +38,14 @@
             "backgroundColor": "#000000"
           }
         }
+      ],
+      [
+        "expo-navigation-bar",
+        {
+          "visible": true,
+          "barStyle": "light-content",
+          "backgroundColor": "#000"
+        }
       ]
     ],
     "experiments": {
