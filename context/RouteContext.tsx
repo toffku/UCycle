@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState } from "react";
 
-/* ---------- Shared Types ---------- */
+/* Shared Types */
 
 export type LatLng = {
   latitude: number;
@@ -10,12 +10,12 @@ export type LatLng = {
 export type RouteOption = {
   id: string;
   path: LatLng[];
-  distance: number; // metres
-  elevationGain: number; // metres
-  score: number; // MCDA score
+  distance: number;
+  elevationGain: number;
+  score: number;
 };
 
-/* ---------- Context Type ---------- */
+/* Context Type */
 
 type RouteContextType = {
   start: LatLng | null;
@@ -32,13 +32,13 @@ type RouteContextType = {
   clearRoutes: () => void;
 };
 
-/* ---------- Context ---------- */
+/* Context */
 
 export const RouteContext = createContext<RouteContextType | undefined>(
   undefined
 );
 
-/* ---------- Provider ---------- */
+/* Provider */
 
 export const RouteProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
@@ -82,7 +82,7 @@ export const RouteProvider: React.FC<{ children: React.ReactNode }> = ({
   );
 };
 
-/* ---------- Hook ---------- */
+/* Hooks */
 
 export const useRoute = () => {
   const context = useContext(RouteContext);
