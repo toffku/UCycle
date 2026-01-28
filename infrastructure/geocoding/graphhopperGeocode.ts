@@ -1,10 +1,11 @@
 import { LatLng, RouteOption } from "../../context/RouteContext";
 
-const GRAPHOPPER_API_KEY = "4c523fd9-fee6-45ba-8889-06ef2ed3b0da";
+const GRAPHOPPER_API_KEY = process.env.EXPO_PUBLIC_GRAPHHOPPER_API_KEY;
+const GRAPHOPPER_API_URL = process.env.EXPO_PUBLIC_GRAPHHOPPER_API_URL;
 
 export async function geocodeAddress(query: string): Promise<LatLng | null> {
-  const url = `https://graphhopper.com/api/1/geocode?q=${encodeURIComponent(
-    query
+  const url = `${GRAPHOPPER_API_URL}geocode?q=${encodeURIComponent(
+    query,
   )}&limit=1&key=${GRAPHOPPER_API_KEY}`;
 
   const res = await fetch(url);
@@ -20,10 +21,10 @@ export async function geocodeAddress(query: string): Promise<LatLng | null> {
 
 export async function fetchMultipleRoutes(
   start: LatLng,
-  end: LatLng
+  end: LatLng,
 ): Promise<RouteOption[]> {
   const url =
-    `https://graphhopper.com/api/1/route` +
+    `${GRAPHOPPER_API_URL}route` +
     `?point=${start.latitude},${start.longitude}` +
     `&point=${end.latitude},${end.longitude}` +
     `&profile=bike` +

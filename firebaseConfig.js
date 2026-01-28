@@ -5,10 +5,9 @@
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 export const firebaseConfig = {
-  apiKey: "AIzaSyBLLbWI6JVSo68xwSPYrs6rbSgyJ1taE-Y",
+  apiKey: process.env.EXPO_PUBLIC_API_KEY,
   authDomain: "cycleroute-prototype-1.firebaseapp.com",
-  databaseURL:
-    "https://cycleroute-prototype-1-default-rtdb.europe-west1.firebasedatabase.app",
+  databaseURL: process.env.EXPO_PUBLIC_API_URL,
   projectId: "cycleroute-prototype-1",
   storageBucket: "cycleroute-prototype-1.firebasestorage.app",
   messagingSenderId: "79691870563",

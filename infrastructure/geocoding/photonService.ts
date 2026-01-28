@@ -7,7 +7,7 @@ export const photonService: GeocodingService = {
     if (query.length < 3) return [];
 
     const res = await fetch(
-      `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}`
+      `${process.env.EXPO_PUBLIC_PHOTON_API_URL}?q=${encodeURIComponent(query)}`,
     );
     const data = await res.json();
 

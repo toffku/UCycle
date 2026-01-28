@@ -1,13 +1,14 @@
 import { LatLng } from "../../context/RouteContext";
 
-const GRAPH_HOPPER_KEY = "4c523fd9-fee6-45ba-8889-06ef2ed3b0da";
+const GRAPH_HOPPER_KEY = process.env.EXPO_PUBLIC_GRAPHHOPPER_API_KEY;
+const GRAPH_HOPPER_URL = process.env.EXPO_PUBLIC_GRAPHHOPPER_API_URL;
 
 export const fetchRoute = async (
   start: LatLng,
-  end: LatLng
+  end: LatLng,
 ): Promise<LatLng[]> => {
   const url =
-    `https://graphhopper.com/api/1/route?` +
+    `${GRAPH_HOPPER_URL}/route?` +
     `point=${start.latitude},${start.longitude}` +
     `&point=${end.latitude},${end.longitude}` +
     `&profile=bike` +
@@ -21,6 +22,6 @@ export const fetchRoute = async (
     ([lng, lat]: [number, number]) => ({
       latitude: lat,
       longitude: lng,
-    })
+    }),
   );
 };
