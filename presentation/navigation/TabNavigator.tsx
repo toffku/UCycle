@@ -10,21 +10,38 @@ function BottomTabs() {
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
-        tabBarIcon: ({ focused, size }) => (
-          <Icons color={focused ? "blue" : "gray"} size={size} />
-        ),
+        tabBarStyle: {
+          backgroundColor: "#333",
+          borderTopColor: "#e0e0e0",
+        },
+        tabBarActiveTintColor: "#1e88e5",
+        tabBarInactiveTintColor: "rgba(255, 255, 255, 0.25)",
       }}
     >
       <Tab.Screen
         name="Map"
         component={MapScreen}
-        options={{ tabBarIcon: ({ size }) => <Icons name="map" size={size} /> }}
+        options={{
+          tabBarIcon: ({ focused, size }) => (
+            <Icons
+              name={focused ? "map" : "map-outline"}
+              size={size}
+              color={focused ? "#1e88e5" : "rgba(255, 255, 255, 0.25)"}
+            />
+          ),
+        }}
       />
       <Tab.Screen
         name="Routes"
         component={RoutesScreen}
         options={{
-          tabBarIcon: ({ size }) => <Icons name="bicycle" size={size} />,
+          tabBarIcon: ({ focused, size }) => (
+            <Icons
+              name="bicycle"
+              size={size}
+              color={focused ? "#1e88e5" : "rgba(255, 255, 255, 0.25)"}
+            />
+          ),
         }}
       />
     </Tab.Navigator>

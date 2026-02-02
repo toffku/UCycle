@@ -10,10 +10,7 @@ import {
   View,
 } from "react-native";
 import { useRoute } from "../../context/RouteContext";
-import {
-  fetchMultipleRoutes,
-  geocodeAddress,
-} from "../../infrastructure/geocoding/graphhopperGeocode";
+import { fetchMultipleRoutes } from "../../infrastructure/geocoding/graphhopperGeocode";
 import type { RootStackParamList } from "../navigation/StackNavigator";
 
 type LocationInputNavigationProp = NativeStackNavigationProp<
@@ -22,14 +19,12 @@ type LocationInputNavigationProp = NativeStackNavigationProp<
 >;
 
 const LocationInput = () => {
-  const { setStart, setEnd, setRoutes } = useRoute();
   const navigation = useNavigation<LocationInputNavigationProp>();
-  const [startText, setStartText] = useState("");
-  const [endText, setEndText] = useState("");
+  const { start, end, setRoutes, startLabel, endLabel } = useRoute();
   const [loading, setLoading] = useState(false);
 
   const handleSearch = async (): Promise<boolean> => {
-    if (!startText || !endText) {
+    if (!start || !end) {
       Alert.alert("Missing input", "Please enter both locations.");
       return false;
     }
@@ -37,28 +32,15 @@ const LocationInput = () => {
     setLoading(true);
 
     try {
-      const [startCoords, endCoords] = await Promise.all([
-        geocodeAddress(startText),
-        geocodeAddress(endText),
-      ]);
+      const routes = await fetchMultipleRoutes(start, end);
 
-      if (!startCoords || !endCoords) {
-        Alert.alert(
-          "Location not found",
-          "One or both locations could not be resolved."
-        );
-        return false;
-      }
-
-      setStart(startCoords);
-      setEnd(endCoords);
-
-      const routes = await fetchMultipleRoutes(startCoords, endCoords);
       setRoutes(routes);
-
       return true;
     } catch (error) {
-      Alert.alert("Error", "Failed to search for locations: " + error);
+      Alert.alert(
+        "Error",
+        "Failed to search for routes" + (error as Error).message,
+      );
       return false;
     } finally {
       setLoading(false);
@@ -71,15 +53,19 @@ const LocationInput = () => {
         <TextInput
           style={styles.input}
           placeholder="Start location"
-          value={startText}
-          onChangeText={setStartText}
+          value={startLabel}
+          onFocus={() =>
+            navigation.navigate("SearchLocation", { mode: "start" })
+          }
+          showSoftInputOnFocus={false}
         />
 
         <TextInput
           style={styles.input}
           placeholder="Destination"
-          value={endText}
-          onChangeText={setEndText}
+          value={endLabel}
+          onFocus={() => navigation.navigate("SearchLocation", { mode: "end" })}
+          showSoftInputOnFocus={false}
         />
 
         <Pressable
@@ -111,18 +97,17 @@ const styles = StyleSheet.create({
   },
   inputBox: {
     width: "90%",
-    backgroundColor: "rgb(221, 221, 221, 0.7)",
+    backgroundColor: "rgb(180, 200, 200, 0.8)",
     padding: 20,
     borderRadius: 12,
     gap: 15,
   },
   input: {
     height: 40,
-    borderColor: "gray",
-    borderWidth: 2,
     borderRadius: 12,
     paddingHorizontal: 10,
-    backgroundColor: "#fff",
+    backgroundColor: "rgba(255, 255, 255, 0.8)",
+    color: "#000",
   },
   button: {
     marginTop: 10,

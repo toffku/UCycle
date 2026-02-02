@@ -1,5 +1,6 @@
 import { Location } from "@/domain/models/Location";
-import { FlatList, Pressable, Text } from "react-native";
+import { FlatList, StyleSheet } from "react-native";
+import SuggestionListItem from "./SuggestionListItem";
 
 type Props = {
   results: Location[];
@@ -11,27 +12,21 @@ const SuggestionList = ({ results, onSelect }: Props) => {
     <FlatList
       style={styles.container}
       data={results}
-      keyExtractor={(item) => item.id}
+      keyExtractor={(item, index) => `${item.id}-${index}`}
+      keyboardShouldPersistTaps="handled"
       renderItem={({ item }) => (
-        <Pressable onPress={() => onSelect(item)}>
-          <Text>{item.name}</Text>
-        </Pressable>
+        <SuggestionListItem item={item} onSelect={onSelect} />
       )}
     />
   );
 };
 
-const styles = {
+const styles = StyleSheet.create({
   container: {
-    padding: 10,
-    borderRadius: 5,
-    elevation: 999,
-    position: "absolute" as "absolute",
-    top: 60,
-    left: 10,
-    right: 10,
-    backgroundColor: "rgba(255, 255, 255, 1)",
+    width: "100%",
+    marginTop: 10,
+    backgroundColor: "rgba(255, 255, 255, 0.8)",
   },
-};
+});
 
 export default SuggestionList;
