@@ -43,7 +43,7 @@ test("throws an error when no routes are returned", async () => {
   });
 
   await expect(fetchMultipleRoutes(start, end)).rejects.toThrow(
-    "No valid routes returned from GraphHopper"
+    "No valid routes returned from GraphHopper",
   );
 });
 
@@ -52,7 +52,7 @@ test("throws an error when GraphHopper response is malformed", async () => {
     json: async () => ({}),
   });
   await expect(fetchMultipleRoutes(start, end)).rejects.toThrow(
-    "No valid routes returned from GraphHopper"
+    "No valid routes returned from GraphHopper",
   );
 });
 
@@ -60,6 +60,6 @@ test("propagates fetch errors", async () => {
   (fetch as jest.Mock).mockRejectedValueOnce(new Error("Network error"));
 
   await expect(fetchMultipleRoutes(start, end)).rejects.toThrow(
-    "Network error"
+    "Network error",
   );
 });

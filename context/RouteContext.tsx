@@ -1,6 +1,9 @@
+import { Location } from "@/domain/models/Location";
 import React, { createContext, useContext, useState } from "react";
 
-/* Shared Types */
+/* =======================
+   Shared Types
+======================= */
 
 export type LatLng = {
   latitude: number;
@@ -15,39 +18,67 @@ export type RouteOption = {
   score: number;
 };
 
-/* Context Type */
+/* =======================
+   Context Type
+======================= */
 
 type RouteContextType = {
+  // Coordinates
   start: LatLng | null;
   end: LatLng | null;
 
+  // Display labels
+  startLabel: string;
+  endLabel: string;
+
+  // Routing
   routes: RouteOption[];
   selectedRoute: RouteOption | null;
 
+  // Primitive setters
   setStart: (v: LatLng) => void;
   setEnd: (v: LatLng) => void;
+  setStartLabel: (label: string) => void;
+  setEndLabel: (label: string) => void;
 
+  // Semantic setters (preferred)
+  setStartFromLocation: (loc: Location) => void;
+  setEndFromLocation: (loc: Location) => void;
+
+  // Route management
   setRoutes: (v: RouteOption[]) => void;
   selectRoute: (route: RouteOption) => void;
   clearRoutes: () => void;
 };
 
-/* Context */
+/* =======================
+   Context
+======================= */
 
 export const RouteContext = createContext<RouteContextType | undefined>(
-  undefined
+  undefined,
 );
 
-/* Provider */
+/* =======================
+   Provider
+======================= */
 
 export const RouteProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
+  // Coordinates
   const [start, setStart] = useState<LatLng | null>(null);
   const [end, setEnd] = useState<LatLng | null>(null);
 
+  // Labels
+  const [startLabel, setStartLabel] = useState("");
+  const [endLabel, setEndLabel] = useState("");
+
+  // Routes
   const [routes, setRoutesState] = useState<RouteOption[]>([]);
   const [selectedRoute, setSelectedRoute] = useState<RouteOption | null>(null);
+
+  /* ===== Route helpers ===== */
 
   const setRoutes = (newRoutes: RouteOption[]) => {
     setRoutesState(newRoutes);
@@ -63,15 +94,39 @@ export const RouteProvider: React.FC<{ children: React.ReactNode }> = ({
     setSelectedRoute(null);
   };
 
+  /* ===== Location helpers ===== */
+
+  const setStartFromLocation = (loc: Location) => {
+    setStart({
+      latitude: loc.latitude,
+      longitude: loc.longitude,
+    });
+    setStartLabel(loc.name);
+  };
+
+  const setEndFromLocation = (loc: Location) => {
+    setEnd({
+      latitude: loc.latitude,
+      longitude: loc.longitude,
+    });
+    setEndLabel(loc.name);
+  };
+
   return (
     <RouteContext.Provider
       value={{
         start,
         end,
+        startLabel,
+        endLabel,
         routes,
         selectedRoute,
         setStart,
         setEnd,
+        setStartLabel,
+        setEndLabel,
+        setStartFromLocation,
+        setEndFromLocation,
         setRoutes,
         selectRoute,
         clearRoutes,
@@ -82,7 +137,9 @@ export const RouteProvider: React.FC<{ children: React.ReactNode }> = ({
   );
 };
 
-/* Hooks */
+/* =======================
+   Hook
+======================= */
 
 export const useRoute = () => {
   const context = useContext(RouteContext);

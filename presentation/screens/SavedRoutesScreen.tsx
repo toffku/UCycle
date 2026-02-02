@@ -1,5 +1,5 @@
 import React from "react";
-import { Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import SavedRoutesList from "../components/SavedRoutesList";
 
 type Props = {};
@@ -44,9 +44,9 @@ const RoutesScreen = (props: Props) => {
 
 export default RoutesScreen;
 
-const styles = {
+const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 16,
+    paddingVertical: 16,
   },
-};
+});
