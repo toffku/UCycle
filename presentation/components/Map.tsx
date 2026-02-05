@@ -1,10 +1,12 @@
+import { useLocationContext } from "@/context/LocationContext";
+import { useRouteResultsContext } from "@/context/RouteResultsContext";
 import React, { useEffect, useRef } from "react";
 import { StyleSheet, View } from "react-native";
 import MapView, { Marker, Polyline } from "react-native-maps";
-import { useRoute } from "../../context/RouteContext";
 
 const Map = () => {
-  const { start, end, selectedRoute } = useRoute();
+  const { start, end } = useLocationContext();
+  const { selectedRoute } = useRouteResultsContext();
   const mapRef = useRef<MapView>(null);
 
   useEffect(() => {

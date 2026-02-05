@@ -1,4 +1,4 @@
-import type { LatLng } from "../context/RouteContext";
+import type { LatLng } from "../context";
 import { fetchMultipleRoutes } from "../infrastructure/geocoding/graphhopperGeocode";
 
 global.fetch = jest.fn();

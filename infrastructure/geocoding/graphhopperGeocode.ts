@@ -1,4 +1,4 @@
-import { LatLng, RouteOption } from "../../context/RouteContext";
+import { LatLng, RouteOption } from "@/domain/types/Route";
 
 const GRAPHOPPER_API_KEY = process.env.EXPO_PUBLIC_GRAPHHOPPER_API_KEY;
 const GRAPHOPPER_API_URL = process.env.EXPO_PUBLIC_GRAPHHOPPER_API_URL;
