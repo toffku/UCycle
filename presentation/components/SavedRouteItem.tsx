@@ -2,14 +2,7 @@ import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 type Props = {
-  route: {
-    id: string;
-    name: string;
-    distance: string;
-    start: string;
-    end: string;
-    time: number;
-  };
+  route: any;
 };
 
 const SavedRouteItem = (props: Props) => {
@@ -17,9 +10,6 @@ const SavedRouteItem = (props: Props) => {
     <TouchableOpacity style={styles.routeItem}>
       <View style={styles.routeInfo}>
         <Text style={styles.routeName}>{props.route.name}</Text>
-        <Text>
-          {props.route.start} to {props.route.end}
-        </Text>
         <Text style={styles.routeDistance}>{props.route.distance}</Text>
       </View>
       <Text style={styles.routeTime}>{props.route.time} min</Text>

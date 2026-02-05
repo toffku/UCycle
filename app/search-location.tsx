@@ -1,25 +1,23 @@
 import { useLocationSearch } from "@/application/hooks/useLocationSearch";
-import { useRoute as useRouteContext } from "@/context/RouteContext";
-import { Location } from "@/domain/models/Location";
+import { Location } from "@/domain/types/Location";
 import { PhotonGeocodingService } from "@/infrastructure/geocoding/photonService";
-import { RouteProp, useNavigation, useRoute } from "@react-navigation/native";
 
+import { useLocationContext } from "@/context/LocationContext";
+import { router, useLocalSearchParams } from "expo-router";
 import React, { useMemo, useState } from "react";
 import { StyleSheet, TextInput, View } from "react-native";
-import SuggestionList from "../components/SuggestionList";
-import { RootStackParamList } from "../navigation/StackNavigator";
+import SuggestionList from "../presentation/components/SuggestionList";
+
+type SearchLocationParams = {
+  mode?: "start" | "end";
+};
 
 const SearchLocationScreen = () => {
   const [query, setQuery] = useState("");
-  const navigation = useNavigation();
-  const { setStartFromLocation, setEndFromLocation } = useRouteContext();
-  type SearchLocationRouteProp = RouteProp<
-    RootStackParamList,
-    "SearchLocation"
-  >;
+  const { setStartFromLocation, setEndFromLocation } = useLocationContext();
 
-  const route = useRoute<SearchLocationRouteProp>();
-  const mode = route.params?.mode ?? "start";
+  // Expo Router params
+  const { mode = "start" } = useLocalSearchParams<SearchLocationParams>();
 
   // Inject infrastructure via interface
   const geocodingService = useMemo(() => new PhotonGeocodingService(), []);
@@ -38,7 +36,7 @@ const SearchLocationScreen = () => {
       setEndFromLocation(place);
     }
 
-    navigation.goBack();
+    router.back();
   };
 
   return (

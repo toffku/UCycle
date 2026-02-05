@@ -1,5 +1,6 @@
-import { useNavigation } from "@react-navigation/native";
-import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { useLocationContext } from "@/context/LocationContext";
+import { useRouteResultsContext } from "@/context/RouteResultsContext";
+import { router } from "expo-router";
 import React, { useState } from "react";
 import {
   Alert,
@@ -9,18 +10,11 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { useRoute } from "../../context/RouteContext";
 import { fetchMultipleRoutes } from "../../infrastructure/geocoding/graphhopperGeocode";
-import type { RootStackParamList } from "../navigation/StackNavigator";
-
-type LocationInputNavigationProp = NativeStackNavigationProp<
-  RootStackParamList,
-  "RouteSelect"
->;
 
 const LocationInput = () => {
-  const navigation = useNavigation<LocationInputNavigationProp>();
-  const { start, end, setRoutes, startLabel, endLabel } = useRoute();
+  const { start, end, startLabel, endLabel } = useLocationContext();
+  const { setRoutes } = useRouteResultsContext();
   const [loading, setLoading] = useState(false);
 
   const handleSearch = async (): Promise<boolean> => {
@@ -33,7 +27,6 @@ const LocationInput = () => {
 
     try {
       const routes = await fetchMultipleRoutes(start, end);
-
       setRoutes(routes);
       return true;
     } catch (error) {
@@ -55,7 +48,10 @@ const LocationInput = () => {
           placeholder="Start location"
           value={startLabel}
           onFocus={() =>
-            navigation.navigate("SearchLocation", { mode: "start" })
+            router.push({
+              pathname: "../search-location",
+              params: { mode: "start" },
+            })
           }
           showSoftInputOnFocus={false}
         />
@@ -64,7 +60,12 @@ const LocationInput = () => {
           style={styles.input}
           placeholder="Destination"
           value={endLabel}
-          onFocus={() => navigation.navigate("SearchLocation", { mode: "end" })}
+          onFocus={() =>
+            router.push({
+              pathname: "../search-location",
+              params: { mode: "end" },
+            })
+          }
           showSoftInputOnFocus={false}
         />
 
@@ -76,7 +77,7 @@ const LocationInput = () => {
           onPress={async () => {
             const success = await handleSearch();
             if (success) {
-              navigation.navigate("RouteSelect");
+              router.push("../route-select");
             }
           }}
           disabled={loading}
@@ -89,6 +90,8 @@ const LocationInput = () => {
     </View>
   );
 };
+
+export default LocationInput;
 
 const styles = StyleSheet.create({
   container: {
@@ -125,5 +128,3 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
 });
-
-export default LocationInput;

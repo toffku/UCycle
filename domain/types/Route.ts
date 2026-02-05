@@ -9,3 +9,16 @@ export type RouteSummary = {
     longitude: number;
   }[];
 };
+
+export type LatLng = {
+  latitude: number;
+  longitude: number;
+};
+
+export type RouteOption = {
+  id: string;
+  path: LatLng[];
+  distance: number;
+  elevationGain: number;
+  score: number;
+};

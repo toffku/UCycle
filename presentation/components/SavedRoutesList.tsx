@@ -1,16 +1,10 @@
+import { RouteOption } from "@/domain/types/Route";
 import React from "react";
 import { StyleSheet, View } from "react-native";
 import SavedRouteItem from "./SavedRouteItem";
 
 type Props = {
-  routes: {
-    id: string;
-    name: string;
-    distance: string;
-    start: string;
-    end: string;
-    time: number;
-  }[];
+  routes: RouteOption[];
 };
 
 const SavedRoutesList = (props: Props) => {

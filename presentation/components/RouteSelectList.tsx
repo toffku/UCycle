@@ -1,13 +1,16 @@
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { Link } from "expo-router";
 import React from "react";
-import { FlatList, Pressable, StyleSheet, Text } from "react-native";
-import { RouteOption } from "../../context/RouteContext";
+import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
+import { RouteOption } from "../../domain/types/Route";
 
 type Props = {
   routes: RouteOption[];
   onSelect: (route: RouteOption) => void;
+  onSave: (route: RouteOption) => void;
 };
 
-const RouteSelectList = ({ routes, onSelect }: Props) => {
+const RouteSelectList = ({ routes, onSelect, onSave }: Props) => {
   return (
     <FlatList
       data={routes}
@@ -15,17 +18,24 @@ const RouteSelectList = ({ routes, onSelect }: Props) => {
       contentContainerStyle={styles.list}
       renderItem={({ item, index }) => (
         <Pressable style={styles.card} onPress={() => onSelect(item)}>
-          <Text style={styles.routeTitle}>Route {index + 1}</Text>
+          <View>
+            <Text style={styles.routeTitle}>Route {index + 1}</Text>
 
-          <Text style={styles.meta}>
-            Distance: {(item.distance / 1000).toFixed(1)} km
-          </Text>
+            <Text style={styles.meta}>
+              Distance: {(item.distance / 1000).toFixed(1)} km
+            </Text>
 
-          <Text style={styles.meta}>
-            Elevation gain: {Math.round(item.elevationGain)} m
-          </Text>
+            <Text style={styles.meta}>
+              Elevation gain: {Math.round(item.elevationGain)} m
+            </Text>
 
-          <Text style={styles.score}>Score: {item.score.toFixed(2)}</Text>
+            <Text style={styles.score}>Score: {item.score.toFixed(2)}</Text>
+          </View>
+          <Pressable onPress={() => onSave(item)} style={styles.saveButton}>
+            <Link href="../save-modal">
+              <Ionicons name="bookmark-outline" size={32} color="#aaa" />
+            </Link>
+          </Pressable>
         </Pressable>
       )}
       ListEmptyComponent={
@@ -55,6 +65,9 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: 12,
     backgroundColor: "#f2f2f2",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
   },
   routeTitle: {
     fontSize: 16,
@@ -74,5 +87,9 @@ const styles = StyleSheet.create({
     marginTop: 40,
     textAlign: "center",
     color: "#777",
+  },
+  saveButton: {
+    padding: 10,
+    backgroundColor: "transparent",
   },
 });
