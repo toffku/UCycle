@@ -6,7 +6,8 @@ type RouteResultsContextType = {
   selectedRoute: RouteOption | null;
 
   setRoutes: (routes: RouteOption[]) => void;
-  selectRoute: (route: RouteOption) => void;
+  selectRoute: (route: RouteOption | null) => void;
+  setSelectedRoute: (route: RouteOption | null) => void;
   clearRoutes: () => void;
 };
 
@@ -23,7 +24,7 @@ export const RouteResultsProvider: React.FC<{ children: React.ReactNode }> = ({
     setSelectedRoute(null);
   };
 
-  const selectRoute = (route: RouteOption) => {
+  const selectRoute = (route: RouteOption | null) => {
     setSelectedRoute(route);
   };
 
@@ -34,7 +35,14 @@ export const RouteResultsProvider: React.FC<{ children: React.ReactNode }> = ({
 
   return (
     <RouteResultsContext.Provider
-      value={{ routes, selectedRoute, setRoutes, selectRoute, clearRoutes }}
+      value={{
+        routes,
+        selectedRoute,
+        setRoutes,
+        selectRoute,
+        setSelectedRoute,
+        clearRoutes,
+      }}
     >
       {children}
     </RouteResultsContext.Provider>

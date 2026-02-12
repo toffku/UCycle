@@ -1,19 +1,19 @@
-import { RouteOption } from "@/domain/types/Route";
+import { SavedRoute } from "@/domain/types/Route";
 import React from "react";
-import { StyleSheet, View } from "react-native";
+import { ScrollView, StyleSheet } from "react-native";
 import SavedRouteItem from "./SavedRouteItem";
 
 type Props = {
-  routes: RouteOption[];
+  routes: SavedRoute[];
 };
 
 const SavedRoutesList = (props: Props) => {
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container}>
       {props.routes.map((route) => (
         <SavedRouteItem key={route.id} route={route} />
       ))}
-    </View>
+    </ScrollView>
   );
 };
 
@@ -21,6 +21,6 @@ export default SavedRoutesList;
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: "#fff",
+    backgroundColor: "transparent",
   },
 });

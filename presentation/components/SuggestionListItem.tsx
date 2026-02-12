@@ -1,7 +1,7 @@
 import { Location } from "@/domain/types/Location";
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity } from "react-native";
-import { formatAddress } from "../utils/formatAddress";
+import { formatAddress } from "../utils";
 
 type Props = {
   item: Location;

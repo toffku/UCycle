@@ -1,4 +1,3 @@
-// app/(tabs)/_layout.tsx
 import Icons from "@expo/vector-icons/Ionicons";
 import { Tabs } from "expo-router";
 

@@ -1,15 +1,20 @@
+import { router } from "expo-router";
 import React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 type Props = {};
 
 const WelcomeScreen = (props: Props) => {
+  const handlePress = () => {
+    router.push("/profile-select");
+  };
+
   return (
     <View style={styles.container}>
       <View style={styles.logoContainer}>
         <Text style={styles.logoText}>Ucycle</Text>
       </View>
-      <Pressable style={styles.button}>
+      <Pressable style={styles.button} onPress={handlePress}>
         <Text style={styles.buttonText}>Get Started</Text>
       </Pressable>
     </View>
