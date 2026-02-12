@@ -1,9 +1,15 @@
 import { useRouteResultsContext } from "@/context/RouteResultsContext";
 import { RouteOption } from "@/domain/types/Route";
-import { saveRoute } from "@/infrastructure/storage/routeStorage";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
 import React from "react";
-import { Alert, StatusBar, StyleSheet, Text, View } from "react-native";
+import {
+  StatusBar,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import RouteSelectList from "../presentation/components/RouteSelectList";
 
 const RouteSelectScreen = () => {
@@ -11,29 +17,28 @@ const RouteSelectScreen = () => {
 
   const handleSelect = (route: RouteOption) => {
     selectRoute(route);
-    router.back();
-  };
-
-  const handleSave = async (route: RouteOption) => {
-    try {
-      await saveRoute(route);
-      Alert.alert("Saved", "Route saved successfully");
-    } catch (e) {
-      Alert.alert("Error", "Failed to save route");
-      console.error(e);
-    }
+    router.push("/save-modal");
   };
 
   return (
     <View style={styles.container}>
       <StatusBar barStyle="dark-content" />
-      <Text style={styles.title}>Select a Route</Text>
+      <View>
+        <TouchableOpacity
+          style={{ flexDirection: "row", alignItems: "center" }}
+          onPress={router.back}
+        >
+          <Ionicons
+            name="chevron-back"
+            style={{ paddingTop: 2, paddingHorizontal: 3 }}
+            size={16}
+          />
+          <Text style={{ fontWeight: 500, fontSize: 16 }}>Back</Text>
+        </TouchableOpacity>
+        <Text style={styles.title}>Select a Route</Text>
+      </View>
 
-      <RouteSelectList
-        routes={routes}
-        onSelect={handleSelect}
-        onSave={handleSave}
-      />
+      <RouteSelectList routes={routes} onSelect={handleSelect} />
     </View>
   );
 };
@@ -50,7 +55,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 22,
     fontWeight: "600",
-    marginBottom: 12,
+    marginBottom: 20,
     textAlign: "center",
   },
 });

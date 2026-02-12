@@ -1,5 +1,5 @@
+import { useLocationContext } from "@/context/LocationContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { Link } from "expo-router";
 import React from "react";
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { RouteOption } from "../../domain/types/Route";
@@ -7,10 +7,10 @@ import { RouteOption } from "../../domain/types/Route";
 type Props = {
   routes: RouteOption[];
   onSelect: (route: RouteOption) => void;
-  onSave: (route: RouteOption) => void;
 };
 
-const RouteSelectList = ({ routes, onSelect, onSave }: Props) => {
+const RouteSelectList = ({ routes, onSelect }: Props) => {
+  const { startLabel, endLabel } = useLocationContext();
   return (
     <FlatList
       data={routes}
@@ -18,24 +18,43 @@ const RouteSelectList = ({ routes, onSelect, onSave }: Props) => {
       contentContainerStyle={styles.list}
       renderItem={({ item, index }) => (
         <Pressable style={styles.card} onPress={() => onSelect(item)}>
-          <View>
-            <Text style={styles.routeTitle}>Route {index + 1}</Text>
-
-            <Text style={styles.meta}>
-              Distance: {(item.distance / 1000).toFixed(1)} km
+          <View
+            style={{
+              width: "60%",
+            }}
+          >
+            <Text style={styles.routeTitle}>
+              {startLabel}
+              {"  "}
+              <Ionicons name="arrow-forward" size={15} />
+              {"  "}
+              {endLabel}
             </Text>
-
-            <Text style={styles.meta}>
-              Elevation gain: {Math.round(item.elevationGain)} m
-            </Text>
-
-            <Text style={styles.score}>Score: {item.score.toFixed(2)}</Text>
+            <View style={styles.routeDetails}>
+              <Text style={styles.routeDetailsText}>
+                {(item.distance / 1000).toFixed(1)} km
+              </Text>
+              <Text style={styles.routeDetailsText}>
+                {item.surfaceType === "missing" ? "" : item.surfaceType}
+              </Text>
+              <View style={{ flexDirection: "row" }}>
+                <Ionicons
+                  name="caret-up-sharp"
+                  size={14}
+                  style={{ paddingTop: 4, paddingRight: 3 }}
+                />
+                <Text style={styles.routeDetailsText}>
+                  {Math.round(item.elevationGain)} m
+                </Text>
+              </View>
+            </View>
           </View>
-          <Pressable onPress={() => onSave(item)} style={styles.saveButton}>
-            <Link href="../save-modal">
-              <Ionicons name="bookmark-outline" size={32} color="#aaa" />
-            </Link>
-          </Pressable>
+
+          <View>
+            <Text style={styles.duration}>
+              {Math.round(item.duration / 60)} min
+            </Text>
+          </View>
         </Pressable>
       )}
       ListEmptyComponent={
@@ -74,9 +93,10 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     marginBottom: 6,
   },
-  meta: {
+  routeDetailsText: {
     fontSize: 14,
     color: "#444",
+    paddingRight: 10,
   },
   score: {
     marginTop: 6,
@@ -88,8 +108,11 @@ const styles = StyleSheet.create({
     textAlign: "center",
     color: "#777",
   },
-  saveButton: {
+  duration: {
     padding: 10,
-    backgroundColor: "transparent",
+    fontWeight: "bold",
+  },
+  routeDetails: {
+    flexDirection: "row",
   },
 });

@@ -1,27 +1,9 @@
-import { RouteOption } from "@/context";
-import React, { useEffect, useState } from "react";
+import { useSaveRoutesContext } from "@/context/SaveRoutesContext";
+import SavedRoutesList from "@/presentation/components/SavedRoutesList";
 import { StyleSheet, Text, View } from "react-native";
-import { getSavedRoutes } from "../../infrastructure/storage/routeStorage";
-import SavedRoutesList from "../../presentation/components/SavedRoutesList";
 
 const SavedRoutesScreen = () => {
-  const [routes, setRoutes] = useState<RouteOption[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const loadRoutes = async () => {
-      try {
-        const savedRoutes = await getSavedRoutes();
-        setRoutes(savedRoutes);
-      } catch (error) {
-        console.error("Failed to load saved routes", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadRoutes();
-  }, []);
+  const { routes, loading } = useSaveRoutesContext();
 
   if (loading) {
     return (
@@ -61,6 +43,9 @@ const styles = StyleSheet.create({
     marginTop: 50,
     alignItems: "center",
     marginBottom: 20,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingHorizontal: 20,
   },
   title: {
     fontSize: 24,
@@ -74,5 +59,10 @@ const styles = StyleSheet.create({
   emptyText: {
     fontSize: 16,
     color: "#777",
+  },
+  selectText: {
+    color: "#1e90ff",
+    fontSize: 16,
+    fontWeight: "500",
   },
 });

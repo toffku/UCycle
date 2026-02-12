@@ -1,6 +1,6 @@
 import { useLocationContext } from "@/context/LocationContext";
 import { useRouteResultsContext } from "@/context/RouteResultsContext";
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import { StyleSheet, View } from "react-native";
 import MapView, { Marker, Polyline } from "react-native-maps";
 
@@ -9,8 +9,27 @@ const Map = () => {
   const { selectedRoute } = useRouteResultsContext();
   const mapRef = useRef<MapView>(null);
 
+  /**
+   * Determine which coordinates to render
+   * - Saved route → derive from route path
+   * - Generated route → use LocationContext
+   */
+  const derivedStart = useMemo(() => {
+    if (selectedRoute?.path?.length) {
+      return selectedRoute.path[0];
+    }
+    return start ?? null;
+  }, [selectedRoute, start]);
+
+  const derivedEnd = useMemo(() => {
+    if (selectedRoute?.path?.length) {
+      return selectedRoute.path[selectedRoute.path.length - 1];
+    }
+    return end ?? null;
+  }, [selectedRoute, end]);
+
   useEffect(() => {
-    if (!selectedRoute) return;
+    if (!selectedRoute?.path?.length) return;
 
     mapRef.current?.fitToCoordinates(selectedRoute.path, {
       edgePadding: { top: 50, right: 50, bottom: 50, left: 50 },
@@ -30,8 +49,9 @@ const Map = () => {
           longitudeDelta: 0.1,
         }}
       >
-        {start && <Marker coordinate={start} title="Start" />}
-        {end && <Marker coordinate={end} title="Destination" />}
+        {derivedStart && <Marker coordinate={derivedStart} title="Start" />}
+
+        {derivedEnd && <Marker coordinate={derivedEnd} title="Destination" />}
 
         {selectedRoute && (
           <Polyline

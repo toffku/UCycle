@@ -1,18 +1,36 @@
+import { SavedRoute } from "@/domain/types/Route";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { router } from "expo-router";
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 type Props = {
-  route: any;
+  route: SavedRoute;
 };
 
-const SavedRouteItem = (props: Props) => {
+const SavedRouteItem = ({ route }: Props) => {
+  const minutes = Math.round(route.duration / 60);
+  const handleViewSavedRoute = () => {
+    router.push({
+      pathname: "/viewRoute-modal",
+      params: { routeId: route.id },
+    });
+  };
+
   return (
-    <TouchableOpacity style={styles.routeItem}>
-      <View style={styles.routeInfo}>
-        <Text style={styles.routeName}>{props.route.name}</Text>
-        <Text style={styles.routeDistance}>{props.route.distance}</Text>
+    <TouchableOpacity style={styles.routeItem} onPress={handleViewSavedRoute}>
+      <View>
+        <Text style={styles.routeName}>{route.name}</Text>
+
+        <Text style={styles.routeLocations}>
+          {route.startLabel}
+          {"  "}
+          <Ionicons name="arrow-forward" size={15} />
+          {"  "}
+          {route.endLabel}
+        </Text>
       </View>
-      <Text style={styles.routeTime}>{props.route.time} min</Text>
+      <Text style={styles.routeTime}>{minutes} min</Text>
     </TouchableOpacity>
   );
 };
@@ -24,9 +42,11 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    padding: 25,
+    padding: 20,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: "#e6e6e6",
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderColor: "#e6e6e6",
+    backgroundColor: "#fff",
   },
   routeName: {
     fontSize: 16,
@@ -38,12 +58,12 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: "#666",
   },
-  routeInfo: {
-    flexDirection: "column",
-  },
   routeTime: {
     fontSize: 16,
     fontWeight: "bold",
-    color: "#333",
+    color: "#1e90ff",
+  },
+  routeLocations: {
+    color: "#555",
   },
 });

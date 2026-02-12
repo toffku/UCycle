@@ -1,9 +1,9 @@
-import { RouteOption } from "@/domain/types/Route";
+import { SavedRoute } from "@/domain/types/Route";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const STORAGE_KEY = "saved_routes";
 
-export const saveRoute = async (route: RouteOption) => {
+export const saveRoute = async (route: SavedRoute) => {
   const existing = await getSavedRoutes();
 
   const updated = [
@@ -14,9 +14,16 @@ export const saveRoute = async (route: RouteOption) => {
   await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
 };
 
-export const getSavedRoutes = async (): Promise<RouteOption[]> => {
+export const getSavedRoutes = async (): Promise<SavedRoute[]> => {
   const raw = await AsyncStorage.getItem(STORAGE_KEY);
-  return raw ? JSON.parse(raw) : [];
+  if (!raw) return [];
+
+  try {
+    return JSON.parse(raw) as SavedRoute[];
+  } catch (e) {
+    console.error("Failed to parse saved routes", e);
+    return [];
+  }
 };
 
 export const deleteRoute = async (routeId: string) => {

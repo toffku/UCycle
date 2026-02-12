@@ -1,4 +1,10 @@
+import { useLocationContext } from "@/context/LocationContext";
 import { useRouteResultsContext } from "@/context/RouteResultsContext";
+import { useSaveRoutesContext } from "@/context/SaveRoutesContext";
+import { createSavedRoute } from "@/domain/factories/saveRouteFactory";
+import { saveRoute } from "@/infrastructure/storage/routeStorage";
+import RouteInfoItem from "@/presentation/components/RouteInfoItem";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
 import { useState } from "react";
 import {
@@ -13,7 +19,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Modal() {
   const { selectedRoute } = useRouteResultsContext();
-
+  const { startLabel, endLabel } = useLocationContext();
+  const { reload } = useSaveRoutesContext();
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
 
@@ -27,14 +34,51 @@ export default function Modal() {
 
   const distanceKm = (selectedRoute.distance / 1000).toFixed(1);
   const elevation = Math.round(selectedRoute.elevationGain);
-  const match = Math.round(selectedRoute.score * 100);
+  const hazard = Math.round(selectedRoute.score * 100);
+  const minutes = Math.round(selectedRoute.duration / 60);
+  const surface = selectedRoute.surfaceType;
+
+  const handleViewRoute = () => {
+    router.push("/(tabs)/map");
+  };
+
+  const handleSave = async () => {
+    if (!name.trim()) {
+      alert("Name is required");
+      return;
+    }
+
+    const savedRoute = createSavedRoute(
+      {
+        ...selectedRoute,
+        startLabel: startLabel,
+        endLabel: endLabel,
+      },
+      {
+        name,
+        description,
+      },
+    );
+
+    await saveRoute(savedRoute);
+
+    reload();
+
+    router.push("/(tabs)/routes");
+  };
 
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="dark-content" />
 
       <View style={styles.header}>
-        <Text style={styles.headerText}>Save Route</Text>
+        <Text style={styles.headerText}>
+          {startLabel}
+          {"  "}
+          <Ionicons name="arrow-forward" size={20} />
+          {"  "}
+          {endLabel}
+        </Text>
       </View>
 
       <TextInput
@@ -46,20 +90,31 @@ export default function Modal() {
       />
 
       <View style={styles.routeInfo}>
-        <Text>Distance: {distanceKm} km</Text>
-        <Text>Elevation Gain: {elevation} m</Text>
-        <Text>Match: {match}%</Text>
+        <RouteInfoItem label="Distance" value={`${distanceKm} km`} />
+        <RouteInfoItem label="Time" value={`${minutes} min`} />
+        <RouteInfoItem label="Elevation Gain" value={`${elevation} m`} />
+        <RouteInfoItem label="Surface" value={surface} />
+        <RouteInfoItem
+          label="Max Speed"
+          value={
+            selectedRoute.maxSpeed ? `${selectedRoute.maxSpeed} km/h` : "n/a"
+          }
+        />
+        <RouteInfoItem label="Hazard Reports" value={`${hazard}`} />
       </View>
 
       <TextInput
         style={styles.descriptionInput}
-        placeholder="Description"
+        placeholder="Write any notes here..."
         value={description}
         onChangeText={setDescription}
         multiline
       />
 
-      <TouchableOpacity style={styles.saveButton}>
+      <TouchableOpacity style={styles.viewButton} onPress={handleViewRoute}>
+        <Text style={styles.viewButtonText}>View on Map</Text>
+      </TouchableOpacity>
+      <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
         <Text style={styles.saveButtonText}>Save</Text>
       </TouchableOpacity>
 
@@ -81,7 +136,7 @@ const styles = StyleSheet.create({
   },
   headerText: {
     fontSize: 20,
-    fontWeight: "bold",
+    fontWeight: "500",
   },
   routeNameInput: {
     borderBottomWidth: 2,
@@ -89,14 +144,17 @@ const styles = StyleSheet.create({
     padding: 10,
     marginBottom: 20,
     fontSize: 24,
+    fontWeight: "600",
   },
   routeInfo: {
     marginBottom: 20,
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 70,
   },
   descriptionInput: {
-    borderWidth: 1,
+    borderTopWidth: 1,
     borderColor: "#ccc",
-    borderRadius: 8,
     padding: 10,
     height: 100,
     textAlignVertical: "top",
@@ -120,6 +178,32 @@ const styles = StyleSheet.create({
   },
   cancelButtonText: {
     color: "#555",
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+  routeInfoItem: {
+    marginBottom: 6,
+  },
+  routeInfoLabel: {
+    fontWeight: "600",
+    fontSize: 11,
+    color: "rgba(0, 0, 0, 0.5)",
+  },
+  routeInfoValue: {
+    fontSize: 16,
+    color: "#1e90ff",
+  },
+  viewButton: {
+    borderColor: "#1e90ff",
+    backgroundColor: "transparent",
+    padding: 15,
+    borderRadius: 8,
+    alignItems: "center",
+    marginBottom: 10,
+    borderWidth: 2,
+  },
+  viewButtonText: {
+    color: "#1e90ff",
     fontSize: 16,
     fontWeight: "bold",
   },
