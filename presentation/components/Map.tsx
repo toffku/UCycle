@@ -9,11 +9,6 @@ const Map = () => {
   const { selectedRoute } = useRouteResultsContext();
   const mapRef = useRef<MapView>(null);
 
-  /**
-   * Determine which coordinates to render
-   * - Saved route → derive from route path
-   * - Generated route → use LocationContext
-   */
   const derivedStart = useMemo(() => {
     if (selectedRoute?.path?.length) {
       return selectedRoute.path[0];

@@ -1,4 +1,5 @@
 import { LatLng, RouteOption } from "@/domain/types/Route";
+import { Alert } from "react-native";
 
 const GRAPHOPPER_API_KEY = process.env.EXPO_PUBLIC_GRAPHHOPPER_API_KEY;
 const GRAPHOPPER_API_URL = process.env.EXPO_PUBLIC_GRAPHHOPPER_API_URL;
@@ -19,17 +20,28 @@ export async function geocodeAddress(query: string): Promise<LatLng | null> {
   };
 }
 
+function extractMaxSpeed(details?: any[]): number | null {
+  if (!Array.isArray(details)) return null;
+
+  const speeds = details
+    .map((d) => d[2])
+    .filter((v): v is number => typeof v === "number");
+
+  return speeds.length > 0 ? Math.max(...speeds) : null;
+}
+
 export async function fetchMultipleRoutes(
   start: LatLng,
   end: LatLng,
   startLabel: string,
   endLabel: string,
+  profile: string,
 ): Promise<RouteOption[]> {
   const url =
     `${GRAPHOPPER_API_URL}route` +
     `?point=${start.latitude},${start.longitude}` +
     `&point=${end.latitude},${end.longitude}` +
-    `&profile=bike` +
+    `&profile=${profile}` +
     `&algorithm=alternative_route` +
     `&alternative_route.max_paths=6` +
     `&alternative_route.max_weight_factor=1.4` +
@@ -37,14 +49,18 @@ export async function fetchMultipleRoutes(
     `&points_encoded=false` +
     `&details=surface` +
     `&details=time` +
+    `&details=max_speed` +
     `&key=${GRAPHOPPER_API_KEY}`;
 
   const res = await fetch(url);
   const data = await res.json();
 
   if (!Array.isArray(data.paths) || data.paths.length === 0) {
-    console.error("Unexpected GraphHopper response", data);
-    throw new Error("No valid routes returned from GraphHopper");
+    // console.error("Unexpected GraphHopper response", data);
+    Alert.alert(
+      "Oops!",
+      "No valid routes are available for the selected locations",
+    );
   }
 
   return data.paths.map((path: any, index: number): RouteOption => {
@@ -55,9 +71,13 @@ export async function fetchMultipleRoutes(
         ? surfaceDetails[0][2]
         : "unknown";
 
+    const maxSpeed = Math.round(
+      (extractMaxSpeed(path.details?.max_speed) ?? 0) * 0.621371,
+    );
+
     return {
       id: `route-${Date.now()}-${index}`,
-      profile: "bike",
+      profile: profile,
 
       path: path.points.coordinates.map(([lng, lat]: number[]) => ({
         latitude: lat,
@@ -72,7 +92,7 @@ export async function fetchMultipleRoutes(
       endLabel: endLabel,
 
       surfaceType,
-      maxSpeed: null,
+      maxSpeed,
 
       score: 1 / path.distance,
     };

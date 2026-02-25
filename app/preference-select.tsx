@@ -1,3 +1,4 @@
+import { useRoutePreferences } from "@/context/RoutePreferencesContext";
 import { router } from "expo-router";
 import React, { useState } from "react";
 import {
@@ -10,9 +11,20 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const PreferenceSelect = () => {
+  const { setPreferences } = useRoutePreferences();
+
   const [selectedOptions, setSelectedOptions] = useState<string[]>([]);
 
   const handleSubmit = () => {
+    setPreferences({
+      elevation: selectedOptions.includes("elevation"),
+      speed: selectedOptions.includes("speed"),
+      lanes: selectedOptions.includes("lanes"),
+      surface: selectedOptions.includes("surface"),
+      time: selectedOptions.includes("time"),
+      distance: selectedOptions.includes("distance"),
+    });
+
     router.push("/(tabs)/map");
   };
 
@@ -98,8 +110,41 @@ const PreferenceSelect = () => {
                 isSelected("surface") && styles.selectedText,
               ]}
             >
-              Road surface matters to me, especially when the weather isn’t
-              great
+              I prefer smoother surfaces over rougher ones
+            </Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={[
+              styles.optionContainer,
+              isSelected("time") && styles.selected,
+            ]}
+            onPress={() => toggleSelect("time")}
+          >
+            <Text
+              style={[
+                styles.optionTitle,
+                isSelected("time") && styles.selectedText,
+              ]}
+            >
+              I prefer to reach my destination in as little time as possible
+            </Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={[
+              styles.optionContainer,
+              isSelected("distance") && styles.selected,
+            ]}
+            onPress={() => toggleSelect("distance")}
+          >
+            <Text
+              style={[
+                styles.optionTitle,
+                isSelected("distance") && styles.selectedText,
+              ]}
+            >
+              I prefer routes that are direct and avoid unnecessary detours
             </Text>
           </TouchableOpacity>
         </View>
@@ -120,21 +165,23 @@ const styles = StyleSheet.create({
     padding: 25,
   },
   questionText: {
-    fontSize: 30,
-    fontWeight: "bold",
+    fontSize: 24,
+    // fontWeight: "bold",
     color: "#1e88e5",
     marginBottom: 20,
   },
   optionContainer: {
-    borderWidth: 1,
-    borderColor: "#ccc",
+    // borderWidth: 1,
+    // borderColor: "#ccc",
+    boxShadow:
+      "inset 0px 0px 8px 0px rgba(0,0,0,0.1), 0 2px 5px 0 rgba(0,0,0,0.1)",
     borderRadius: 10,
     padding: 16,
     justifyContent: "center",
-    backgroundColor: "#eeeeee",
+    backgroundColor: "#fff",
   },
   optionTitle: {
-    fontSize: 18,
+    fontSize: 16,
   },
   finishedBtn: {
     marginVertical: 20,
@@ -151,7 +198,9 @@ const styles = StyleSheet.create({
   },
   selected: {
     backgroundColor: "#49b37f",
-    borderColor: "#11691d",
+    // borderColor: "#11691d",
+    boxShadow:
+      "inset 0px 0px 6px 0px rgba(0, 100, 20, 0.523), 0 1px 3px 0 rgb(7, 57, 17)",
   },
 
   selectedText: {

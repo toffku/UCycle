@@ -21,25 +21,27 @@ const RouteSelectScreen = () => {
   };
 
   return (
-    <View style={styles.container}>
+    <>
       <StatusBar barStyle="dark-content" />
-      <View>
-        <TouchableOpacity
-          style={{ flexDirection: "row", alignItems: "center" }}
-          onPress={router.back}
-        >
-          <Ionicons
-            name="chevron-back"
-            style={{ paddingTop: 2, paddingHorizontal: 3 }}
-            size={16}
-          />
-          <Text style={{ fontWeight: 500, fontSize: 16 }}>Back</Text>
-        </TouchableOpacity>
-        <Text style={styles.title}>Select a Route</Text>
-      </View>
+      <View style={styles.container}>
+        <View>
+          <TouchableOpacity
+            style={{ flexDirection: "row", alignItems: "center" }}
+            onPress={router.back}
+          >
+            <Ionicons
+              name="chevron-back"
+              style={{ paddingTop: 2, paddingHorizontal: 3 }}
+              size={16}
+            />
+            <Text style={{ fontWeight: 500, fontSize: 16 }}>Back</Text>
+          </TouchableOpacity>
+          <Text style={styles.title}>Select a Route</Text>
+        </View>
 
-      <RouteSelectList routes={routes} onSelect={handleSelect} />
-    </View>
+        <RouteSelectList routes={routes} onSelect={handleSelect} />
+      </View>
+    </>
   );
 };
 

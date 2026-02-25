@@ -1,4 +1,4 @@
-import type { LatLng } from "../context";
+import type { LatLng } from "../domain/types/Route";
 import { fetchMultipleRoutes } from "../infrastructure/geocoding/graphhopperGeocode";
 
 global.fetch = jest.fn();
@@ -24,7 +24,6 @@ test("returns parsed route options when GraphHopper responds successfully", asyn
       ],
     }),
   });
-
   const routes = await fetchMultipleRoutes(start, end);
 
   expect(routes).toHaveLength(1);
