@@ -3,9 +3,16 @@ import { Location } from "@/domain/types/Location";
 import { PhotonGeocodingService } from "@/infrastructure/geocoding/photonService";
 
 import { useLocationContext } from "@/context/LocationContext";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useLocalSearchParams } from "expo-router";
 import React, { useMemo, useState } from "react";
-import { StyleSheet, TextInput, View } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import SuggestionList from "../presentation/components/SuggestionList";
 
 type SearchLocationParams = {
@@ -42,6 +49,21 @@ const SearchLocationScreen = () => {
   return (
     <View style={styles.container}>
       <View style={styles.inputBox}>
+        <TouchableOpacity
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            marginBottom: 16,
+          }}
+          onPress={router.back}
+        >
+          <Ionicons
+            name="chevron-back"
+            style={{ paddingTop: 2, paddingHorizontal: 3 }}
+            size={16}
+          />
+          <Text style={{ fontWeight: 500, fontSize: 16 }}>Back</Text>
+        </TouchableOpacity>
         <TextInput
           style={styles.input}
           placeholder="Search location"
@@ -65,17 +87,13 @@ const styles = StyleSheet.create({
   },
   inputBox: {
     width: "90%",
-    backgroundColor: "rgb(180, 200, 200, 0.8)",
-    padding: 20,
-    borderRadius: 12,
-    gap: 15,
   },
   input: {
-    height: 40,
-    borderRadius: 12,
-    paddingHorizontal: 10,
-    backgroundColor: "rgba(255, 255, 255, 0.8)",
     color: "#000",
+    backgroundColor: "white",
+    padding: 20,
+    borderRadius: 18,
+    boxShadow: "0px 1px 6px 0px rgba(0, 0, 0, 0.4)",
   },
   button: {
     marginTop: 10,

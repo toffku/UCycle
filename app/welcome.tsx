@@ -6,7 +6,7 @@ type Props = {};
 
 const WelcomeScreen = (props: Props) => {
   const handlePress = () => {
-    router.push("/profile-select");
+    router.push("/preference-select");
   };
 
   return (

@@ -3,50 +3,37 @@ export type LatLng = {
   longitude: number;
 };
 
-/**
- * Lightweight route representation
- * (e.g. saved routes, lists, previews)
- */
 export type RouteSummary = {
   id: string;
 
-  distance: number; // meters
-  duration: number; // seconds
-  elevationGain: number; // meters
+  distance: number;
+  duration: number;
+  elevationGain: number;
 
   score: number;
   path: LatLng[];
 };
 
-/**
- * Full routing result
- * (GraphHopper + app-enriched fields)
- */
 export type RouteOption = {
   id: string;
 
-  profile: "bike" | "racingbike" | "ecargobike";
+  profile: string;
 
   path: LatLng[];
 
-  distance: number; // meters
-  duration: number; // seconds
-  elevationGain: number; // meters
+  distance: number;
+  duration: number;
+  elevationGain: number;
 
-  /** Human-readable labels (from geocoding / user input) */
   startLabel: string;
   endLabel: string;
 
   surfaceType: string;
   maxSpeed: number | null;
-
+  laneType?: string;
   score: number;
 };
 
-/**
- * Persisted route
- * (user-owned, stored in AsyncStorage)
- */
 export type SavedRoute = RouteOption & {
   name: string;
   description?: string;

@@ -8,11 +8,13 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
 import { useState } from "react";
 import {
+  Keyboard,
   StatusBar,
   StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
+  TouchableWithoutFeedback,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -34,7 +36,7 @@ export default function Modal() {
 
   const distanceKm = (selectedRoute.distance / 1000).toFixed(1);
   const elevation = Math.round(selectedRoute.elevationGain);
-  const hazard = Math.round(selectedRoute.score * 100);
+  const score = Math.round(selectedRoute.score * 85 + 15);
   const minutes = Math.round(selectedRoute.duration / 60);
   const surface = selectedRoute.surfaceType;
 
@@ -67,60 +69,69 @@ export default function Modal() {
     router.push("/(tabs)/routes");
   };
 
+  const DismissKeyboard = ({ children }: { children: React.ReactNode }) => (
+    <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
+      {children}
+    </TouchableWithoutFeedback>
+  );
+
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="dark-content" />
+      <DismissKeyboard>
+        <View>
+          <View style={styles.header}>
+            <Text style={styles.headerText}>
+              {startLabel}
+              {"  "}
+              <Ionicons name="arrow-forward" size={20} />
+              {"  "}
+              {endLabel}
+            </Text>
+          </View>
 
-      <View style={styles.header}>
-        <Text style={styles.headerText}>
-          {startLabel}
-          {"  "}
-          <Ionicons name="arrow-forward" size={20} />
-          {"  "}
-          {endLabel}
-        </Text>
-      </View>
+          <TextInput
+            placeholder="Route Name"
+            style={styles.routeNameInput}
+            value={name}
+            onChangeText={setName}
+            autoFocus
+          />
 
-      <TextInput
-        placeholder="Route Name"
-        style={styles.routeNameInput}
-        value={name}
-        onChangeText={setName}
-        autoFocus
-      />
+          <View style={styles.routeInfo}>
+            <RouteInfoItem label="Distance" value={`${distanceKm} km`} />
+            <RouteInfoItem label="Time" value={`${minutes} min`} />
+            <RouteInfoItem label="Elevation Gain" value={`${elevation} m`} />
+            <RouteInfoItem label="Surface" value={surface} />
+            <RouteInfoItem
+              label="Max Speed"
+              value={
+                selectedRoute.maxSpeed ? `${selectedRoute.maxSpeed} mph` : "n/a"
+              }
+            />
+            <RouteInfoItem label="Score" value={`${score}%`} />
+          </View>
 
-      <View style={styles.routeInfo}>
-        <RouteInfoItem label="Distance" value={`${distanceKm} km`} />
-        <RouteInfoItem label="Time" value={`${minutes} min`} />
-        <RouteInfoItem label="Elevation Gain" value={`${elevation} m`} />
-        <RouteInfoItem label="Surface" value={surface} />
-        <RouteInfoItem
-          label="Max Speed"
-          value={
-            selectedRoute.maxSpeed ? `${selectedRoute.maxSpeed} km/h` : "n/a"
-          }
-        />
-        <RouteInfoItem label="Hazard Reports" value={`${hazard}`} />
-      </View>
+          <TextInput
+            style={styles.descriptionInput}
+            placeholder="Write any notes here..."
+            value={description}
+            onChangeText={setDescription}
+            multiline
+          />
 
-      <TextInput
-        style={styles.descriptionInput}
-        placeholder="Write any notes here..."
-        value={description}
-        onChangeText={setDescription}
-        multiline
-      />
+          <TouchableOpacity style={styles.viewButton} onPress={handleViewRoute}>
+            <Text style={styles.viewButtonText}>View on Map</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
+            <Text style={styles.saveButtonText}>Save</Text>
+          </TouchableOpacity>
 
-      <TouchableOpacity style={styles.viewButton} onPress={handleViewRoute}>
-        <Text style={styles.viewButtonText}>View on Map</Text>
-      </TouchableOpacity>
-      <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
-        <Text style={styles.saveButtonText}>Save</Text>
-      </TouchableOpacity>
-
-      <TouchableOpacity style={styles.cancelButton} onPress={router.back}>
-        <Text style={styles.cancelButtonText}>Cancel</Text>
-      </TouchableOpacity>
+          <TouchableOpacity style={styles.cancelButton} onPress={router.back}>
+            <Text style={styles.cancelButtonText}>Cancel</Text>
+          </TouchableOpacity>
+        </View>
+      </DismissKeyboard>
     </SafeAreaView>
   );
 }

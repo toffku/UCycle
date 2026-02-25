@@ -65,5 +65,6 @@ const styles = StyleSheet.create({
   },
   routeLocations: {
     color: "#555",
+    width: "80%",
   },
 });

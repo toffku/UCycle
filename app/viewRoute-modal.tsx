@@ -20,7 +20,7 @@ export const options = {
 export default function ViewRouteModal() {
   const { routeId } = useLocalSearchParams<{ routeId: string }>();
   const { routes, remove } = useSaveRoutesContext();
-  const { selectedRoute, setSelectedRoute } = useRouteResultsContext();
+  const { selectRoute } = useRouteResultsContext();
 
   const selectedSavedRoute = routes.find((r) => r.id === routeId);
 
@@ -41,7 +41,9 @@ export default function ViewRouteModal() {
   };
 
   const handleViewRoute = () => {
-    setSelectedRoute(selectedRoute);
+    if (!selectedSavedRoute) return;
+
+    selectRoute(selectedSavedRoute);
     router.push("/(tabs)/map");
   };
 
@@ -56,7 +58,7 @@ export default function ViewRouteModal() {
   const distanceKm = (selectedSavedRoute.distance / 1000).toFixed(1);
   const elevation = Math.round(selectedSavedRoute.elevationGain);
   const minutes = Math.round(selectedSavedRoute.duration / 60);
-  const hazard = Math.round(selectedSavedRoute.score * 100);
+  const score = Math.round(selectedSavedRoute.score * 85 + 15);
 
   return (
     <SafeAreaView style={styles.container}>
@@ -83,11 +85,11 @@ export default function ViewRouteModal() {
           label="Max Speed"
           value={
             selectedSavedRoute.maxSpeed
-              ? `${selectedSavedRoute.maxSpeed} km/h`
+              ? `${selectedSavedRoute.maxSpeed} mph`
               : "n/a"
           }
         />
-        <RouteInfoItem label="Hazard Reports" value={`${hazard}`} />
+        <RouteInfoItem label="Score" value={`${score}%`} />
       </View>
 
       {selectedSavedRoute.description && (

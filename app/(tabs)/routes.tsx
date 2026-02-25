@@ -15,8 +15,14 @@ const SavedRoutesScreen = () => {
 
   if (routes.length === 0) {
     return (
-      <View style={styles.center}>
-        <Text style={styles.emptyText}>No saved routes yet</Text>
+      <View style={styles.container}>
+        <View style={styles.header}>
+          <Text style={styles.title}>Saved Routes</Text>
+        </View>
+
+        <View style={styles.center}>
+          <Text style={styles.emptyText}>No saved routes yet</Text>
+        </View>
       </View>
     );
   }

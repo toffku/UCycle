@@ -1,5 +1,7 @@
 import { useLocationContext } from "@/context/LocationContext";
+import { useRoutePreferences } from "@/context/RoutePreferencesContext";
 import { useRouteResultsContext } from "@/context/RouteResultsContext";
+import { scoreRoutes } from "@/domain/scoring/scoreRoute";
 import { router } from "expo-router";
 import React, { useState } from "react";
 import {
@@ -16,6 +18,7 @@ const LocationInput = () => {
   const { start, end, startLabel, endLabel } = useLocationContext();
   const { setRoutes } = useRouteResultsContext();
   const [loading, setLoading] = useState(false);
+  const { preferences } = useRoutePreferences();
 
   const handleSearch = async (): Promise<boolean> => {
     if (!start || !end) {
@@ -26,14 +29,20 @@ const LocationInput = () => {
     setLoading(true);
 
     try {
-      const routes = await fetchMultipleRoutes(start, end);
-      setRoutes(routes);
+      const routes = await fetchMultipleRoutes(
+        start,
+        end,
+        startLabel,
+        endLabel,
+        "bike",
+      );
+
+      const scoredRoutes = scoreRoutes(routes, preferences);
+
+      setRoutes(scoredRoutes);
       return true;
     } catch (error) {
-      Alert.alert(
-        "Error",
-        "Failed to search for routes" + (error as Error).message,
-      );
+      console.error("Error fetching routes:", error);
       return false;
     } finally {
       setLoading(false);
@@ -100,17 +109,28 @@ const styles = StyleSheet.create({
   },
   inputBox: {
     width: "90%",
-    backgroundColor: "rgb(180, 200, 200, 0.8)",
+    // backgroundColor: "rgb(180, 200, 200, 0.8)",
     padding: 20,
-    borderRadius: 12,
+    // borderRadius: 12,
     gap: 15,
+    backgroundColor: "rgba(238, 238, 238, 0.6)",
+    borderTopColor: "#e0e0e0",
+
+    borderRadius: 18,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.5,
+    boxShadow: "0px 7px 10px 0px rgba(0, 0, 0, 0.2)",
   },
   input: {
-    height: 40,
+    height: 50,
     borderRadius: 12,
-    paddingHorizontal: 10,
-    backgroundColor: "rgba(255, 255, 255, 0.8)",
+    paddingHorizontal: 14,
+    backgroundColor: "white",
+    // borderWidth: 1,
+    // borderColor: "#ccc",
     color: "#000",
+    boxShadow: "inset 0px 0px 5px 0px rgba(0, 0, 0, 0.3)",
   },
   button: {
     marginTop: 10,
