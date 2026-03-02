@@ -4,7 +4,7 @@ export const DEFAULT_WEIGHTS: Record<RoutePreferenceKey, number> = {
   elevation: 0.25,
   speed: 0.2,
   lanes: 0.25,
-  surface: 0.15,
+  surface: 0.3,
   time: 0.2,
   distance: 0.2,
 };

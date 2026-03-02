@@ -9,6 +9,7 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
+      "backgroundColor": "#ffffff",
       "supportsTablet": true,
       "bundleIdentifier": "com.app.hello_world"
     },
@@ -19,10 +20,10 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
+      "backgroundColor": "#ffffff",
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.app.hello_world",
-      "googleServicesFile": "./google-services.json"
+      "package": "com.app.hello_world"
     },
     "web": {
       "output": "static",
@@ -57,13 +58,22 @@
             "useFrameworks": "static"
           }
         }
-      ],
-      "@react-native-firebase/app",
-      "@react-native-firebase/auth"
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "expo-navigation-bar": {
+        "visible": true,
+        "barStyle": "light-content",
+        "backgroundColor": "#000"
+      },
+      "eas": {
+        "projectId": "641ecf41-e79d-477b-9341-7f8896d49326"
+      }
     }
   }
 }

@@ -1,10 +1,18 @@
+import { Alert } from "react-native";
 import type { LatLng } from "../domain/types/Route";
 import { fetchMultipleRoutes } from "../infrastructure/geocoding/graphhopperGeocode";
 
 global.fetch = jest.fn();
 
+jest.spyOn(Alert, "alert").mockImplementation(() => {});
+
 const start: LatLng = { latitude: 55.86, longitude: -4.25 };
 const end: LatLng = { latitude: 55.87, longitude: -4.23 };
+
+beforeEach(() => {
+  jest.clearAllMocks();
+  jest.spyOn(Date, "now").mockReturnValue(1234567890);
+});
 
 test("returns parsed route options when GraphHopper responds successfully", async () => {
   (fetch as jest.Mock).mockResolvedValueOnce({
@@ -12,6 +20,7 @@ test("returns parsed route options when GraphHopper responds successfully", asyn
       paths: [
         {
           distance: 1200,
+          time: 600000,
           ascend: 45,
           points: {
             coordinates: [
@@ -20,45 +29,61 @@ test("returns parsed route options when GraphHopper responds successfully", asyn
               [-4.23, 55.87],
             ],
           },
+          details: {
+            surface: [[0, 2, "asphalt"]],
+            max_speed: [[0, 2, 50]],
+          },
         },
       ],
     }),
   });
-  const routes = await fetchMultipleRoutes(start, end);
+
+  const routes = await fetchMultipleRoutes(start, end, "Start", "End", "bike");
 
   expect(routes).toHaveLength(1);
-  expect(routes[0].distance).toBe(1200);
-  expect(routes[0].elevationGain).toBe(45);
-  expect(routes[0].path).toEqual([
+
+  const route = routes[0];
+
+  expect(route.id).toBe("route-1234567890-0");
+  expect(route.profile).toBe("bike");
+
+  expect(route.path).toEqual([
     { latitude: 55.86, longitude: -4.25 },
     { latitude: 55.865, longitude: -4.24 },
     { latitude: 55.87, longitude: -4.23 },
   ]);
+
+  expect(route.distance).toBe(1200);
+  expect(route.duration).toBe(600);
+  expect(route.elevationGain).toBe(45);
+
+  expect(route.startLabel).toBe("Start");
+  expect(route.endLabel).toBe("End");
+
+  expect(route.surfaceType).toBe("asphalt");
+  expect(route.maxSpeed).toBe(Math.round(50 * 0.621371));
+  expect(route.score).toBeCloseTo(1 / 1200);
 });
 
-test("throws an error when no routes are returned", async () => {
+test("shows alert when no routes are returned", async () => {
   (fetch as jest.Mock).mockResolvedValueOnce({
     json: async () => ({ paths: [] }),
   });
 
-  await expect(fetchMultipleRoutes(start, end)).rejects.toThrow(
-    "No valid routes returned from GraphHopper",
-  );
-});
+  const routes = await fetchMultipleRoutes(start, end, "Start", "End", "bike");
 
-test("throws an error when GraphHopper response is malformed", async () => {
-  (fetch as jest.Mock).mockResolvedValueOnce({
-    json: async () => ({}),
-  });
-  await expect(fetchMultipleRoutes(start, end)).rejects.toThrow(
-    "No valid routes returned from GraphHopper",
+  expect(Alert.alert).toHaveBeenCalledWith(
+    "Oops!",
+    "No valid routes are available for the selected locations",
   );
+
+  expect(routes).toEqual([]);
 });
 
 test("propagates fetch errors", async () => {
   (fetch as jest.Mock).mockRejectedValueOnce(new Error("Network error"));
 
-  await expect(fetchMultipleRoutes(start, end)).rejects.toThrow(
-    "Network error",
-  );
+  await expect(
+    fetchMultipleRoutes(start, end, "Start", "End", "bike"),
+  ).rejects.toThrow("Network error");
 });
