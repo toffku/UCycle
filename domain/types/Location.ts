@@ -1,7 +1,7 @@
 export type Location = {
   id: string;
 
-  name: string; // Short label (POI or street)
+  name: string;
   latitude: number;
   longitude: number;
 

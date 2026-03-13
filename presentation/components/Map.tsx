@@ -27,7 +27,7 @@ const Map = () => {
     if (!selectedRoute?.path?.length) return;
 
     mapRef.current?.fitToCoordinates(selectedRoute.path, {
-      edgePadding: { top: 50, right: 50, bottom: 50, left: 50 },
+      edgePadding: { top: 350, right: 50, bottom: 150, left: 50 },
       animated: true,
     });
   }, [selectedRoute]);

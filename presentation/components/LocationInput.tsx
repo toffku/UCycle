@@ -55,6 +55,7 @@ const LocationInput = () => {
         <TextInput
           style={styles.input}
           placeholder="Start location"
+          placeholderTextColor="#888"
           value={startLabel}
           onFocus={() =>
             router.push({
@@ -68,6 +69,7 @@ const LocationInput = () => {
         <TextInput
           style={styles.input}
           placeholder="Destination"
+          placeholderTextColor="#888"
           value={endLabel}
           onFocus={() =>
             router.push({

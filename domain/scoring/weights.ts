@@ -8,11 +8,3 @@ export const DEFAULT_WEIGHTS: Record<RoutePreferenceKey, number> = {
   time: 0.2,
   distance: 0.2,
 };
-
-// Why fixed weights?
-
-// User expresses importance via selection
-
-// Weighting stays predictable
-
-// Easier to tune later
