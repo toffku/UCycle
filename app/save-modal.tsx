@@ -115,6 +115,7 @@ export default function Modal() {
           <TextInput
             style={styles.descriptionInput}
             placeholder="Write any notes here..."
+            placeholderTextColor="#888"
             value={description}
             onChangeText={setDescription}
             multiline

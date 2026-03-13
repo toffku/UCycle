@@ -24,19 +24,11 @@ export const RouteResultsProvider: React.FC<{ children: React.ReactNode }> = ({
   const [routes, setRoutes] = useState<RouteOption[]>([]);
   const [selectedRoute, setSelectedRoute] = useState<RouteOption | null>(null);
 
-  /**
-   * Called once after GraphHopper returns routes
-   */
   const setRoutesFromApi = (routes: RouteOption[]) => {
     setRawRoutes(routes);
     setSelectedRoute(null);
   };
 
-  /**
-   * Re-score & reorder whenever:
-   * - routes change
-   * - preferences change
-   */
   useEffect(() => {
     if (!rawRoutes.length) {
       setRoutes([]);

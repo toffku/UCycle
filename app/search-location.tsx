@@ -23,10 +23,8 @@ const SearchLocationScreen = () => {
   const [query, setQuery] = useState("");
   const { setStartFromLocation, setEndFromLocation } = useLocationContext();
 
-  // Expo Router params
   const { mode = "start" } = useLocalSearchParams<SearchLocationParams>();
 
-  // Inject infrastructure via interface
   const geocodingService = useMemo(() => new PhotonGeocodingService(), []);
 
   const { results, search } = useLocationSearch(geocodingService);
@@ -67,6 +65,7 @@ const SearchLocationScreen = () => {
         <TextInput
           style={styles.input}
           placeholder="Search location"
+          placeholderTextColor="#888"
           autoFocus
           value={query}
           onChangeText={handleChange}

@@ -21,11 +21,11 @@ export function normaliseLowerIsBetter(
 export function normaliseLaneType(laneType?: string): number {
   switch (laneType) {
     case "dedicated":
-      return 1; // segregated cycle lane
+      return 1;
     case "shared":
-      return 0.6; // painted lane / shared
+      return 0.6;
     case "none":
-      return 0.2; // no cycling infrastructure
+      return 0.2;
     default:
       return 0.4;
   }
