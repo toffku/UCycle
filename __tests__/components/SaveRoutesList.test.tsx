@@ -1,8 +1,8 @@
+import SavedRoutesList from "@/components/SavedRoutesList";
 import { render } from "@testing-library/react-native";
 import React from "react";
-import SavedRoutesList from "../../presentation/components/SavedRoutesList";
 
-jest.mock("../../presentation/components/SavedRouteItem", () => {
+jest.mock("@/components/SavedRouteItem", () => {
   const { Text } = jest.requireActual("react-native");
 
   return {

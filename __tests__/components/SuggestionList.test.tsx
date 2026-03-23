@@ -1,8 +1,8 @@
+import SuggestionList from "@/components/SuggestionList";
 import { fireEvent, render } from "@testing-library/react-native";
 import React from "react";
-import SuggestionList from "../../presentation/components/SuggestionList";
 
-jest.mock("../../presentation/components/SuggestionListItem", () => {
+jest.mock("@/components/SuggestionListItem", () => {
   const { Text, Pressable } = jest.requireActual("react-native");
 
   return {

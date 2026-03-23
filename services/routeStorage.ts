@@ -22,7 +22,7 @@ export const getSavedRoutes = async (): Promise<SavedRoute[]> => {
     // console.log("Loaded saved routes:", raw);
     return JSON.parse(raw) as SavedRoute[];
   } catch (e) {
-    console.error("Failed to parse saved routes", e);
+    console.log("Failed to parse saved routes", e);
     return [];
   }
 };

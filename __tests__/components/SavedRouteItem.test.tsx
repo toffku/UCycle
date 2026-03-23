@@ -1,7 +1,7 @@
+import SavedRouteItem from "@/components/SavedRouteItem";
 import { fireEvent, render } from "@testing-library/react-native";
 import { router } from "expo-router";
 import React from "react";
-import SavedRouteItem from "../../presentation/components/SavedRouteItem";
 
 jest.mock("expo-router", () => ({
   router: { push: jest.fn() },
