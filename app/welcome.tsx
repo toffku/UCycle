@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import React from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 
 type Props = {};
 
@@ -12,7 +12,10 @@ const WelcomeScreen = (props: Props) => {
   return (
     <View style={styles.container}>
       <View style={styles.logoContainer}>
-        <Text style={styles.logoText}>Ucycle</Text>
+        <Image
+          source={require("../assets/images/logos/logo.png")}
+          style={styles.logo}
+        />
       </View>
       <Pressable style={styles.button} onPress={handlePress}>
         <Text style={styles.buttonText}>Get Started</Text>
@@ -35,13 +38,14 @@ const styles = StyleSheet.create({
     alignItems: "center",
     flex: 1,
   },
-  logoText: {
-    fontSize: 48,
-    fontWeight: "bold",
-    color: "#1e88e5",
+  logo: {
+    width: 200,
+    height: 200,
+    resizeMode: "contain",
+    marginLeft: 25,
   },
   button: {
-    marginVertical: 20,
+    marginBottom: 40,
     width: "100%",
     paddingVertical: 18,
     backgroundColor: "#1e88e5",

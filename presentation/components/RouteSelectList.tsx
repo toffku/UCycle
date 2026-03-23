@@ -1,8 +1,8 @@
 import { useLocationContext } from "@/context/LocationContext";
-import Ionicons from "@expo/vector-icons/Ionicons";
 import React from "react";
-import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
+import { FlatList, StyleSheet, Text } from "react-native";
 import { RouteOption } from "../../domain/types/Route";
+import RouteSelectListItem from "./RouteSelectListItem";
 
 type Props = {
   routes: RouteOption[];
@@ -11,12 +11,6 @@ type Props = {
 
 const convertScoreToPercentage = (rawScore: number): number =>
   Math.round(rawScore * 85 + 15);
-
-const checkScoreStyle = (percentage: number) => {
-  if (percentage >= 80) return styles.scoreHigh;
-  if (percentage >= 60) return styles.scoreMedium;
-  return styles.scoreLow;
-};
 
 const RouteSelectList = ({ routes, onSelect }: Props) => {
   const { startLabel, endLabel } = useLocationContext();
@@ -30,42 +24,14 @@ const RouteSelectList = ({ routes, onSelect }: Props) => {
         const percentageScore = convertScoreToPercentage(item.score);
 
         return (
-          <Pressable style={styles.card} onPress={() => onSelect(item)}>
-            <View style={{ width: "60%" }}>
-              <Text style={styles.routeTitle}>
-                {startLabel} {"  "}
-                <Ionicons name="arrow-forward" size={15} />
-                {"  "}
-                {endLabel}
-              </Text>
-
-              <View style={styles.routeDetails}>
-                <Text style={styles.routeDetailsTime}>
-                  {Math.round(item.duration / 60)} min
-                </Text>
-                <Text style={styles.routeDetailsText}>
-                  {(item.distance / 1000).toFixed(1)} km
-                </Text>
-
-                <View style={{ flexDirection: "row" }}>
-                  <Ionicons
-                    name="caret-up-sharp"
-                    size={14}
-                    style={{ paddingTop: 4, paddingRight: 3 }}
-                  />
-                  <Text style={styles.routeDetailsText}>
-                    {Math.round(item.elevationGain)} m
-                  </Text>
-                </View>
-              </View>
-            </View>
-
-            <View>
-              <Text style={checkScoreStyle(percentageScore)}>
-                {percentageScore}% Match
-              </Text>
-            </View>
-          </Pressable>
+          <RouteSelectListItem
+            routes={routes}
+            onSelect={onSelect}
+            item={item}
+            startLabel={startLabel}
+            endLabel={endLabel}
+            percentageScore={percentageScore}
+          />
         );
       }}
       ListEmptyComponent={
