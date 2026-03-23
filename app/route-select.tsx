@@ -1,5 +1,6 @@
+import RouteSelectList from "@/components/RouteSelectList";
 import { useRouteResultsContext } from "@/context/RouteResultsContext";
-import { RouteOption } from "@/domain/types/Route";
+import { RouteOption } from "@/types/Route";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
 import React from "react";
@@ -10,7 +11,6 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import RouteSelectList from "../presentation/components/RouteSelectList";
 
 const RouteSelectScreen = () => {
   const { routes, selectRoute } = useRouteResultsContext();

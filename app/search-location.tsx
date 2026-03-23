@@ -1,6 +1,6 @@
-import { useLocationSearch } from "@/application/hooks/useLocationSearch";
-import { Location } from "@/domain/types/Location";
-import { PhotonGeocodingService } from "@/infrastructure/geocoding/photonService";
+import { useLocationSearch } from "@/hooks/useLocationSearch";
+import { PhotonGeocodingService } from "@/services/locationAutofillService";
+import { Location } from "@/types/Location";
 
 import { useLocationContext } from "@/context/LocationContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -13,7 +13,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import SuggestionList from "../presentation/components/SuggestionList";
+import SuggestionList from "../components/SuggestionList";
 
 type SearchLocationParams = {
   mode?: "start" | "end";

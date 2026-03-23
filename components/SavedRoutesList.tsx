@@ -1,4 +1,4 @@
-import { SavedRoute } from "@/domain/types/Route";
+import { SavedRoute } from "@/types/Route";
 import React from "react";
 import { ScrollView, StyleSheet } from "react-native";
 import SavedRouteItem from "./SavedRouteItem";

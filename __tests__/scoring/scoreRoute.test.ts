@@ -1,13 +1,13 @@
-import { RouteOption } from "@/domain/types/Route";
-import { scoreRoutes } from "../../domain/scoring/scoreRoute";
+import { scoreRoutes } from "@/scoring/scoreRoute";
+import { RouteOption } from "@/types/Route";
 
-jest.mock("../../domain/scoring/normalise", () => ({
+jest.mock("@/scoring/normalise", () => ({
   normaliseSurfaceType: jest.fn(() => 0.8),
   normaliseLowerIsBetter: jest.fn(() => 0.6),
   normaliseLaneType: jest.fn(() => 0.7),
 }));
 
-jest.mock("../../domain/scoring/weights", () => ({
+jest.mock("@/scoring/weights", () => ({
   DEFAULT_WEIGHTS: {
     elevation: 1,
     time: 1,

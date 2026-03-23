@@ -1,4 +1,4 @@
-import { RoutePreferences } from "@/domain/types/RoutePreferences";
+import { RoutePreferences } from "@/types/RoutePreferences";
 import React, { createContext, useContext, useState } from "react";
 
 type RoutePreferencesContextType = {

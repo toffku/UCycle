@@ -1,6 +1,6 @@
 import { Alert } from "react-native";
-import type { LatLng } from "../../domain/types/Route";
-import { fetchMultipleRoutes } from "../../infrastructure/geocoding/graphhopperGeocode";
+import { fetchMultipleRoutes } from "../../services/fetchRoutesService";
+import type { LatLng } from "../../types/Route";
 
 global.fetch = jest.fn();
 

@@ -1,7 +1,7 @@
 import { useRoutePreferences } from "@/context/RoutePreferencesContext";
-import { scoreRoutes } from "@/domain/scoring/scoreRoute";
-import { RouteOption } from "@/domain/types/Route";
+import { RouteOption } from "@/types/Route";
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { scoreRoutes } from "../scoring/scoreRoute";
 
 type RouteResultsContextType = {
   routes: RouteOption[]; // scored + ordered

@@ -1,4 +1,4 @@
-import { Location } from "@/domain/types/Location";
+import { Location } from "@/types/Location";
 import { FlatList, StyleSheet } from "react-native";
 import SuggestionListItem from "./SuggestionListItem";
 

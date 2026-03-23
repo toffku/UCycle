@@ -1,4 +1,4 @@
-import { RouteOption, SavedRoute } from "@/domain/types/Route";
+import { RouteOption, SavedRoute } from "@/types/Route";
 
 export function createSavedRoute(
   route: RouteOption,

@@ -1,7 +1,7 @@
 import { useLocationContext } from "@/context/LocationContext";
 import React from "react";
 import { FlatList, StyleSheet, Text } from "react-native";
-import { RouteOption } from "../../domain/types/Route";
+import { RouteOption } from "../types/Route";
 import RouteSelectListItem from "./RouteSelectListItem";
 
 type Props = {

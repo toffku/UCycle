@@ -1,4 +1,4 @@
-import { RouteOption } from "@/domain/types/Route";
+import { RouteOption } from "@/types/Route";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";

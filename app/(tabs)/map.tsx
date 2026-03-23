@@ -1,5 +1,5 @@
-import LocationInput from "@/presentation/components/LocationInput";
-import Map from "@/presentation/components/Map";
+import LocationInput from "@/components/LocationInput";
+import Map from "@/components/Map";
 import React from "react";
 
 type Props = {};

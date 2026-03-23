@@ -1,6 +1,6 @@
-import { Location } from "@/domain/types/Location";
+import { GeocodingService } from "@/services/locationAutofillService";
+import { Location } from "@/types/Location";
 import { useState } from "react";
-import { GeocodingService } from "../ports/GeocodingService";
 
 export const useLocationSearch = (service: GeocodingService) => {
   const [results, setResults] = useState<Location[]>([]);

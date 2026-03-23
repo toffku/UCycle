@@ -1,4 +1,4 @@
-import { SavedRoute } from "@/domain/types/Route";
+import { SavedRoute } from "@/types/Route";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const STORAGE_KEY = "saved_routes";

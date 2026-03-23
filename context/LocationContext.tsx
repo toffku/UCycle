@@ -1,5 +1,5 @@
-import { Location } from "@/domain/types/Location";
-import { LatLng } from "@/domain/types/Route";
+import { Location } from "@/types/Location";
+import { LatLng } from "@/types/Route";
 import React, { createContext, useContext, useState } from "react";
 
 type LocationContextType = {

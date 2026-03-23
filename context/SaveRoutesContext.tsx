@@ -1,9 +1,9 @@
-import { SavedRoute } from "@/domain/types/Route";
 import {
   deleteRoute,
   getSavedRoutes,
   saveRoute as persistRoute,
-} from "@/infrastructure/storage/routeStorage";
+} from "@/services/routeStorage";
+import { SavedRoute } from "@/types/Route";
 import React, { createContext, useContext, useEffect, useState } from "react";
 
 type SaveRoutesContextType = {

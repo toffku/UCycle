@@ -2,7 +2,7 @@ import {
   normaliseLaneType,
   normaliseLowerIsBetter,
   normaliseSurfaceType,
-} from "../../domain/scoring/normalise";
+} from "@/scoring/normalise";
 
 describe("normaliseSurfaceType", () => {
   test("returns score for asphalt", () => {

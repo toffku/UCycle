@@ -1,5 +1,5 @@
-import { RouteOption } from "@/domain/types/Route";
-import { RoutePreferences } from "../types/RoutePreferences";
+import { RouteOption } from "@/types/Route";
+import { RoutePreferences } from "../../types/RoutePreferences";
 import {
   normaliseLaneType,
   normaliseLowerIsBetter,

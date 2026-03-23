@@ -1,5 +1,5 @@
-import { RouteOption } from "@/domain/types/Route";
-import { createSavedRoute } from "../../domain/factories/saveRouteFactory";
+import { RouteOption } from "@/types/Route";
+import { createSavedRoute } from "../../services/saveRouteFactory";
 
 describe("createSavedRoute", () => {
   const baseRoute: RouteOption = {
