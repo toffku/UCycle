@@ -1,4 +1,4 @@
-import { LatLng, RouteOption } from "@/domain/types/Route";
+import { LatLng, RouteOption } from "@/types/Route";
 import { Alert } from "react-native";
 
 const GRAPHOPPER_API_KEY = process.env.EXPO_PUBLIC_GRAPHHOPPER_API_KEY;

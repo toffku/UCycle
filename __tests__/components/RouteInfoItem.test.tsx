@@ -1,6 +1,6 @@
+import RouteInfoItem from "@/components/RouteInfoItem";
 import { render } from "@testing-library/react-native";
 import React from "react";
-import RouteInfoItem from "../../presentation/components/RouteInfoItem";
 
 describe("RouteInfoItem", () => {
   test("renders label and value", () => {

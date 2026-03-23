@@ -1,4 +1,4 @@
-import { SavedRoute } from "@/domain/types/Route";
+import { SavedRoute } from "@/types/Route";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
 import React from "react";

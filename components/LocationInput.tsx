@@ -1,7 +1,6 @@
 import { useLocationContext } from "@/context/LocationContext";
 import { useRoutePreferences } from "@/context/RoutePreferencesContext";
 import { useRouteResultsContext } from "@/context/RouteResultsContext";
-import { scoreRoutes } from "@/domain/scoring/scoreRoute";
 import { router } from "expo-router";
 import React, { useState } from "react";
 import {
@@ -12,7 +11,8 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { fetchMultipleRoutes } from "../../infrastructure/geocoding/graphhopperGeocode";
+import { scoreRoutes } from "../scoring/scoreRoute";
+import { fetchMultipleRoutes } from "../services/fetchRoutesService";
 
 const LocationInput = () => {
   const { start, end, startLabel, endLabel } = useLocationContext();

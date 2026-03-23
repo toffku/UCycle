@@ -1,4 +1,4 @@
-import { deriveSurfaceType, formatAddress } from "../../presentation/utils";
+import { deriveSurfaceType, formatAddress } from "../../utils/format";
 
 describe("formatAddress", () => {
   test("formats full address correctly", () => {

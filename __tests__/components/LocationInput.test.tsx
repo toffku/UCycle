@@ -1,14 +1,14 @@
+import LocationInput from "@/components/LocationInput";
 import { fireEvent, render, waitFor } from "@testing-library/react-native";
 import React from "react";
 import { Alert } from "react-native";
-import LocationInput from "../../presentation/components/LocationInput";
 
 import { useLocationContext } from "@/context/LocationContext";
 import { useRoutePreferences } from "@/context/RoutePreferencesContext";
 import { useRouteResultsContext } from "@/context/RouteResultsContext";
 
-import { scoreRoutes } from "@/domain/scoring/scoreRoute";
-import { fetchMultipleRoutes } from "@/infrastructure/geocoding/graphhopperGeocode";
+import { scoreRoutes } from "@/scoring/scoreRoute";
+import { fetchMultipleRoutes } from "@/services/fetchRoutesService";
 
 import { router } from "expo-router";
 
@@ -16,8 +16,8 @@ jest.mock("@/context/LocationContext");
 jest.mock("@/context/RouteResultsContext");
 jest.mock("@/context/RoutePreferencesContext");
 
-jest.mock("@/infrastructure/geocoding/graphhopperGeocode");
-jest.mock("@/domain/scoring/scoreRoute");
+jest.mock("@/services/fetchRoutesService");
+jest.mock("@/scoring/scoreRoute");
 
 jest.mock("expo-router", () => ({
   router: { push: jest.fn() },

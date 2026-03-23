@@ -1,6 +1,6 @@
+import RouteInfoItem from "@/components/RouteInfoItem";
 import { useRouteResultsContext } from "@/context/RouteResultsContext";
 import { useSaveRoutesContext } from "@/context/SaveRoutesContext";
-import RouteInfoItem from "@/presentation/components/RouteInfoItem";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useLocalSearchParams } from "expo-router";
 import {

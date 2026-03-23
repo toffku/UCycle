@@ -1,6 +1,6 @@
+import Map from "@/components/Map";
 import { render } from "@testing-library/react-native";
 import React from "react";
-import Map from "../../presentation/components/Map";
 
 import { useLocationContext } from "@/context/LocationContext";
 import { useRouteResultsContext } from "@/context/RouteResultsContext";

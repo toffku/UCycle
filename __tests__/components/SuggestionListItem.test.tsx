@@ -1,9 +1,9 @@
+import SuggestionListItem from "@/components/SuggestionListItem";
 import { fireEvent, render } from "@testing-library/react-native";
 import React from "react";
-import SuggestionListItem from "../../presentation/components/SuggestionListItem";
-import { formatAddress } from "../../presentation/utils";
+import { formatAddress } from "../../utils/format";
 
-jest.mock("../../presentation/utils", () => ({
+jest.mock("@/utils/format", () => ({
   formatAddress: jest.fn(),
 }));
 

@@ -1,4 +1,4 @@
-import { PhotonGeocodingService } from "../../infrastructure/geocoding/photonService";
+import { PhotonGeocodingService } from "../../services/locationAutofillService";
 
 global.fetch = jest.fn();
 

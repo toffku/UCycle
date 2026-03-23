@@ -1,5 +1,5 @@
+import SavedRoutesList from "@/components/SavedRoutesList";
 import { useSaveRoutesContext } from "@/context/SaveRoutesContext";
-import SavedRoutesList from "@/presentation/components/SavedRoutesList";
 import { StyleSheet, Text, View } from "react-native";
 
 const SavedRoutesScreen = () => {

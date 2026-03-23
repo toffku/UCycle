@@ -1,12 +1,12 @@
+import RouteSelectList from "@/components/RouteSelectList";
 import { render } from "@testing-library/react-native";
 import React from "react";
-import RouteSelectList from "../../presentation/components/RouteSelectList";
 
 import { useLocationContext } from "@/context/LocationContext";
 
 jest.mock("@/context/LocationContext");
 
-jest.mock("../../presentation/components/RouteSelectListItem", () => {
+jest.mock("@/components/RouteSelectListItem", () => {
   const { Text } = jest.requireActual("react-native");
 
   return {

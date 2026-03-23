@@ -2,9 +2,9 @@ import {
   deleteRoute,
   getSavedRoutes,
   saveRoute,
-} from "../../infrastructure/storage/routeStorage";
+} from "../../services/routeStorage";
 
-import { SavedRoute } from "@/domain/types/Route";
+import { SavedRoute } from "@/types/Route";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 jest.mock("@react-native-async-storage/async-storage", () => ({

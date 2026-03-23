@@ -1,4 +1,4 @@
-import { Location } from "@/domain/types/Location";
+import { Location } from "@/types/Location";
 
 export const formatAddress = (loc: Location): string => {
   const parts = [
