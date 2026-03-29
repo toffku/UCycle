@@ -2,6 +2,7 @@ import RouteInfoItem from "@/components/RouteInfoItem";
 import { useRouteResultsContext } from "@/context/RouteResultsContext";
 import { useSaveRoutesContext } from "@/context/SaveRoutesContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
+import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { router, useLocalSearchParams } from "expo-router";
 import {
   Alert,
@@ -68,7 +69,7 @@ export default function ViewRouteModal() {
         <Text style={styles.headerText}>
           {selectedSavedRoute.startLabel}
           {"  "}
-          <Ionicons name="arrow-forward" size={20} />
+          <Ionicons name="arrow-forward" size={16} />
           {"  "}
           {selectedSavedRoute.endLabel}
         </Text>
@@ -77,11 +78,24 @@ export default function ViewRouteModal() {
       <Text style={styles.routeNameInput}>{selectedSavedRoute.name}</Text>
 
       <View style={styles.routeInfo}>
-        <RouteInfoItem label="Distance" value={`${distanceKm} km`} />
-        <RouteInfoItem label="Time" value={`${minutes} min`} />
-        <RouteInfoItem label="Elevation Gain" value={`${elevation} m`} />
-        <RouteInfoItem label="Surface" value={selectedSavedRoute.surfaceType} />
         <RouteInfoItem
+          iconName="map-marker-distance"
+          label="Distance"
+          value={`${distanceKm} km`}
+        />
+        <RouteInfoItem iconName="clock" label="Time" value={`${minutes} min`} />
+        <RouteInfoItem
+          iconName="slope-uphill"
+          label="Elevation"
+          value={`${elevation} m`}
+        />
+        <RouteInfoItem
+          iconName="road-variant"
+          label="Surface"
+          value={selectedSavedRoute.surfaceType}
+        />
+        <RouteInfoItem
+          iconName="speedometer"
           label="Max Speed"
           value={
             selectedSavedRoute.maxSpeed
@@ -89,7 +103,7 @@ export default function ViewRouteModal() {
               : "n/a"
           }
         />
-        <RouteInfoItem label="Score" value={`${score}%`} />
+        <RouteInfoItem iconName="auto-fix" label="Score" value={`${score}%`} />
       </View>
 
       {selectedSavedRoute.description && (
@@ -107,7 +121,12 @@ export default function ViewRouteModal() {
 
       <TouchableOpacity style={styles.deleteButton} onPress={handleDelete}>
         <Text style={styles.deleteButtonText}>
-          Delete <Ionicons name="trash" size={16} color="#ff4d4d" />
+          Delete{" "}
+          <MaterialCommunityIcons
+            name="trash-can"
+            size={18}
+            style={styles.deleteButtonIcon}
+          />
         </Text>
       </TouchableOpacity>
 
@@ -128,20 +147,23 @@ const styles = StyleSheet.create({
     marginBottom: 28,
   },
   headerText: {
-    fontSize: 20,
-    fontWeight: "500",
+    fontSize: 16,
+    fontFamily: "Google-Sans-Regular",
+    includeFontPadding: false,
   },
   routeNameInput: {
     padding: 10,
     marginBottom: 20,
     fontSize: 24,
-    fontWeight: "600",
+    fontFamily: "Google-Sans-Bold",
+    includeFontPadding: false,
   },
   routeInfo: {
     marginBottom: 20,
     flexDirection: "row",
+    display: "flex",
     flexWrap: "wrap",
-    gap: 70,
+    gap: 30,
   },
   descriptionInput: {
     borderTopWidth: 1,
@@ -156,6 +178,8 @@ const styles = StyleSheet.create({
     color: "#000",
     marginBottom: 20,
     marginTop: 8,
+    fontFamily: "Google-Sans-Regular",
+    includeFontPadding: false,
   },
   saveButton: {
     backgroundColor: "#1e90ff",
@@ -164,11 +188,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: 10,
   },
-  saveButtonText: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "bold",
-  },
   cancelButton: {
     padding: 15,
     alignItems: "center",
@@ -176,45 +195,49 @@ const styles = StyleSheet.create({
   cancelButtonText: {
     color: "#555",
     fontSize: 16,
-    fontWeight: "bold",
+    fontFamily: "Google-Sans-Bold",
+    includeFontPadding: false,
   },
   routeInfoItem: {
     marginBottom: 6,
   },
   routeInfoLabel: {
-    fontWeight: "600",
     fontSize: 11,
     color: "rgba(0, 0, 0, 0.5)",
+    fontFamily: "Google-Sans-Regular",
+    includeFontPadding: false,
   },
-  routeInfoValue: {
-    fontSize: 16,
-    color: "#1e90ff",
-  },
+
   viewButton: {
-    borderColor: "#1e90ff",
-    backgroundColor: "transparent",
+    // borderColor: "#1e90ff",
+    backgroundColor: "#1e90ff",
     padding: 15,
-    borderRadius: 8,
+    borderRadius: 12,
     alignItems: "center",
-    marginBottom: 10,
-    borderWidth: 2,
+    marginVertical: 10,
   },
   viewButtonText: {
-    color: "#1e90ff",
+    color: "#fff",
     fontSize: 16,
-    fontWeight: "bold",
+    fontFamily: "Google-Sans-Bold",
+    includeFontPadding: false,
   },
   deleteButton: {
-    borderColor: "#ff4d4d",
+    backgroundColor: "#ff4d4d",
     padding: 15,
-    borderRadius: 8,
+    borderRadius: 12,
     alignItems: "center",
-    marginBottom: 10,
-    borderWidth: 2,
+    marginVertical: 10,
   },
   deleteButtonText: {
-    color: "#ff4d4d",
+    color: "#fff",
     fontSize: 16,
-    fontWeight: "bold",
+    fontFamily: "Google-Sans-Bold",
+    includeFontPadding: false,
+  },
+  deleteButtonIcon: {
+    paddingLeft: 6,
+    marginTop: 6,
+    marginRight: 10,
   },
 });

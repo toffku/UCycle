@@ -1,4 +1,4 @@
-import { GeocodingService } from "@/services/locationAutofillService";
+import { GeocodingService } from "@/services/GeocodingService";
 import { Location } from "@/types/Location";
 import { useState } from "react";
 

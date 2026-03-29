@@ -1,8 +1,5 @@
 import { Location } from "@/types/Location";
-
-export interface GeocodingService {
-  search(query: string): Promise<Location[]>;
-}
+import { GeocodingService } from "./GeocodingService";
 
 export class PhotonGeocodingService implements GeocodingService {
   async search(query: string): Promise<Location[]> {

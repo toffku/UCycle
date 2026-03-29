@@ -1,4 +1,4 @@
-import { RoutePreferenceKey } from "../../types/RoutePreferences";
+import { RoutePreferenceKey } from "@/types/RoutePreferences";
 
 export const DEFAULT_WEIGHTS: Record<RoutePreferenceKey, number> = {
   elevation: 0.25,

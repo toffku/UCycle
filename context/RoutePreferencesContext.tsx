@@ -31,9 +31,7 @@ export const RoutePreferencesProvider: React.FC<{
 export const useRoutePreferences = () => {
   const ctx = useContext(RoutePreferencesContext);
   if (!ctx) {
-    throw new Error(
-      "useRoutePreferences must be used within RoutePreferencesProvider",
-    );
+    throw new Error("useRoutePreferences is outside of its provider");
   }
   return ctx;
 };

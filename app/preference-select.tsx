@@ -1,7 +1,10 @@
+import PreferenceItem from "@/components/PreferenceItem";
 import { useRoutePreferences } from "@/context/RoutePreferencesContext";
+import { parameterData } from "@/utils/listData";
 import { router } from "expo-router";
 import React, { useState } from "react";
 import {
+  FlatList,
   StatusBar,
   StyleSheet,
   Text,
@@ -17,12 +20,12 @@ const PreferenceSelect = () => {
 
   const handleSubmit = () => {
     setPreferences({
-      elevation: selectedOptions.includes("elevation"),
-      speed: selectedOptions.includes("speed"),
-      lanes: selectedOptions.includes("lanes"),
-      surface: selectedOptions.includes("surface"),
-      time: selectedOptions.includes("time"),
-      distance: selectedOptions.includes("distance"),
+      elevation: selectedOptions.includes("Elevation"),
+      speed: selectedOptions.includes("Max Speed"),
+      lanes: selectedOptions.includes("Lanes"),
+      surface: selectedOptions.includes("Surface"),
+      time: selectedOptions.includes("Time"),
+      distance: selectedOptions.includes("Distance"),
     });
 
     router.push("/(tabs)/map");
@@ -41,112 +44,21 @@ const PreferenceSelect = () => {
       <StatusBar barStyle="dark-content" />
       <SafeAreaView>
         <Text style={styles.questionText}>
-          Select all that apply from the specific criteria below:
+          Select all that apply from the criteria below:
         </Text>
 
         <View style={{ marginVertical: 10, gap: 20 }}>
-          <TouchableOpacity
-            style={[
-              styles.optionContainer,
-              isSelected("elevation") && styles.selected,
-            ]}
-            onPress={() => toggleSelect("elevation")}
-          >
-            <Text
-              style={[
-                styles.optionTitle,
-                isSelected("elevation") && styles.selectedText,
-              ]}
-            >
-              I’d rather avoid routes with lots of hills or steep climbs
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={[
-              styles.optionContainer,
-              isSelected("speed") && styles.selected,
-            ]}
-            onPress={() => toggleSelect("speed")}
-          >
-            <Text
-              style={[
-                styles.optionTitle,
-                isSelected("speed") && styles.selectedText,
-              ]}
-            >
-              I prefer routes that avoid roads with speed limits higher than 30
-              mph
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={[
-              styles.optionContainer,
-              isSelected("lanes") && styles.selected,
-            ]}
-            onPress={() => toggleSelect("lanes")}
-          >
-            <Text
-              style={[
-                styles.optionTitle,
-                isSelected("lanes") && styles.selectedText,
-              ]}
-            >
-              I like routes that use cycle lanes whenever possible
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={[
-              styles.optionContainer,
-              isSelected("surface") && styles.selected,
-            ]}
-            onPress={() => toggleSelect("surface")}
-          >
-            <Text
-              style={[
-                styles.optionTitle,
-                isSelected("surface") && styles.selectedText,
-              ]}
-            >
-              I prefer smoother surfaces over rougher ones
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={[
-              styles.optionContainer,
-              isSelected("time") && styles.selected,
-            ]}
-            onPress={() => toggleSelect("time")}
-          >
-            <Text
-              style={[
-                styles.optionTitle,
-                isSelected("time") && styles.selectedText,
-              ]}
-            >
-              I prefer to reach my destination in as little time as possible
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={[
-              styles.optionContainer,
-              isSelected("distance") && styles.selected,
-            ]}
-            onPress={() => toggleSelect("distance")}
-          >
-            <Text
-              style={[
-                styles.optionTitle,
-                isSelected("distance") && styles.selectedText,
-              ]}
-            >
-              I prefer routes that are direct and avoid unnecessary detours
-            </Text>
-          </TouchableOpacity>
+          <FlatList
+            data={parameterData}
+            renderItem={({ item }) => (
+              <PreferenceItem
+                item={item}
+                isSelected={isSelected}
+                toggleSelect={toggleSelect}
+              />
+            )}
+            keyExtractor={(item) => item.key}
+          />
         </View>
 
         <TouchableOpacity style={styles.finishedBtn} onPress={handleSubmit}>
@@ -169,6 +81,8 @@ const styles = StyleSheet.create({
     // fontWeight: "bold",
     color: "#1e88e5",
     marginBottom: 20,
+    fontFamily: "Google-Sans-Bold",
+    includeFontPadding: false,
   },
   optionContainer: {
     // borderWidth: 1,
@@ -182,6 +96,8 @@ const styles = StyleSheet.create({
   },
   optionTitle: {
     fontSize: 16,
+    fontFamily: "Google-Sans-Regular",
+    includeFontPadding: false,
   },
   finishedBtn: {
     marginVertical: 20,
@@ -193,8 +109,9 @@ const styles = StyleSheet.create({
   finishedBtnText: {
     color: "white",
     fontSize: 16,
-    fontWeight: "bold",
     textAlign: "center",
+    fontFamily: "Google-Sans-Bold",
+    includeFontPadding: false,
   },
   selected: {
     backgroundColor: "#49b37f",

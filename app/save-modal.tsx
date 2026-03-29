@@ -84,7 +84,7 @@ export default function Modal() {
             <Text style={styles.headerText}>
               {startLabel}
               {"  "}
-              <Ionicons name="arrow-forward" size={20} />
+              <Ionicons name="arrow-forward" size={16} />
               {"  "}
               {endLabel}
             </Text>
@@ -99,17 +99,38 @@ export default function Modal() {
           />
 
           <View style={styles.routeInfo}>
-            <RouteInfoItem label="Distance" value={`${distanceKm} km`} />
-            <RouteInfoItem label="Time" value={`${minutes} min`} />
-            <RouteInfoItem label="Elevation Gain" value={`${elevation} m`} />
-            <RouteInfoItem label="Surface" value={surface} />
             <RouteInfoItem
+              iconName="map-marker-distance"
+              label="Distance"
+              value={`${distanceKm} km`}
+            />
+            <RouteInfoItem
+              iconName="clock"
+              label="Time"
+              value={`${minutes} min`}
+            />
+            <RouteInfoItem
+              iconName="slope-uphill"
+              label="Elevation"
+              value={`${elevation} m`}
+            />
+            <RouteInfoItem
+              iconName="road-variant"
+              label="Surface"
+              value={surface}
+            />
+            <RouteInfoItem
+              iconName="speedometer"
               label="Max Speed"
               value={
                 selectedRoute.maxSpeed ? `${selectedRoute.maxSpeed} mph` : "n/a"
               }
             />
-            <RouteInfoItem label="Score" value={`${score}%`} />
+            <RouteInfoItem
+              iconName="auto-fix"
+              label="Score"
+              value={`${score}%`}
+            />
           </View>
 
           <TextInput
@@ -147,22 +168,26 @@ const styles = StyleSheet.create({
     marginBottom: 28,
   },
   headerText: {
-    fontSize: 20,
-    fontWeight: "500",
+    fontSize: 16,
+    fontFamily: "Google-Sans-Regular",
+    includeFontPadding: false,
   },
   routeNameInput: {
-    borderBottomWidth: 2,
-    borderColor: "#1e90ff",
-    padding: 10,
+    // borderColor: "#1e90ff",
+    backgroundColor: "#f0f0f0",
+    borderRadius: 12,
+    padding: 18,
     marginBottom: 20,
     fontSize: 24,
-    fontWeight: "600",
+    fontFamily: "Google-Sans-Bold",
+    includeFontPadding: false,
   },
   routeInfo: {
     marginBottom: 20,
     flexDirection: "row",
+    display: "flex",
     flexWrap: "wrap",
-    gap: 70,
+    gap: 30,
   },
   descriptionInput: {
     borderTopWidth: 1,
@@ -171,18 +196,21 @@ const styles = StyleSheet.create({
     height: 100,
     textAlignVertical: "top",
     marginBottom: 20,
+    fontFamily: "Google-Sans-Regular",
+    includeFontPadding: false,
   },
   saveButton: {
-    backgroundColor: "#1e90ff",
+    backgroundColor: "#f0f0f0",
     padding: 15,
-    borderRadius: 8,
+    borderRadius: 12,
     alignItems: "center",
-    marginBottom: 10,
+    marginVertical: 10,
   },
   saveButtonText: {
-    color: "#fff",
+    color: "#1e90ff",
     fontSize: 16,
-    fontWeight: "bold",
+    fontFamily: "Google-Sans-Bold",
+    includeFontPadding: false,
   },
   cancelButton: {
     padding: 15,
@@ -191,7 +219,8 @@ const styles = StyleSheet.create({
   cancelButtonText: {
     color: "#555",
     fontSize: 16,
-    fontWeight: "bold",
+    fontFamily: "Google-Sans-Bold",
+    includeFontPadding: false,
   },
   routeInfoItem: {
     marginBottom: 6,
@@ -206,17 +235,17 @@ const styles = StyleSheet.create({
     color: "#1e90ff",
   },
   viewButton: {
-    borderColor: "#1e90ff",
-    backgroundColor: "transparent",
+    // borderColor: "#1e90ff",
+    backgroundColor: "#1e90ff",
     padding: 15,
-    borderRadius: 8,
+    borderRadius: 12,
     alignItems: "center",
     marginBottom: 10,
-    borderWidth: 2,
   },
   viewButtonText: {
-    color: "#1e90ff",
+    color: "#fff",
     fontSize: 16,
-    fontWeight: "bold",
+    fontFamily: "Google-Sans-Bold",
+    includeFontPadding: false,
   },
 });

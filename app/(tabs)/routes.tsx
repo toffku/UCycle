@@ -1,6 +1,8 @@
 import SavedRoutesList from "@/components/SavedRoutesList";
 import { useSaveRoutesContext } from "@/context/SaveRoutesContext";
-import { StyleSheet, Text, View } from "react-native";
+import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
+import { router } from "expo-router";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 const SavedRoutesScreen = () => {
   const { routes, loading } = useSaveRoutesContext();
@@ -18,6 +20,13 @@ const SavedRoutesScreen = () => {
       <View style={styles.container}>
         <View style={styles.header}>
           <Text style={styles.title}>Saved Routes</Text>
+          <TouchableOpacity onPress={() => router.push("/preference-select")}>
+            <MaterialCommunityIcons
+              name="menu-open"
+              size={24}
+              color="#1e90ff"
+            />
+          </TouchableOpacity>
         </View>
 
         <View style={styles.center}>
@@ -31,6 +40,13 @@ const SavedRoutesScreen = () => {
     <View style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>Saved Routes</Text>
+        <TouchableOpacity onPress={() => router.push("/preference-select")}>
+          <MaterialCommunityIcons
+            name="menu-open"
+            size={30}
+            color="rgba(0, 0, 0, 0.7)"
+          />
+        </TouchableOpacity>
       </View>
 
       <SavedRoutesList routes={routes} />
@@ -55,7 +71,8 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 24,
-    fontWeight: "bold",
+    fontFamily: "Google-Sans-Bold",
+    includeFontPadding: false,
   },
   center: {
     flex: 1,
@@ -65,10 +82,13 @@ const styles = StyleSheet.create({
   emptyText: {
     fontSize: 16,
     color: "#777",
+    fontFamily: "Google-Sans-Regular",
+    includeFontPadding: false,
   },
   selectText: {
     color: "#1e90ff",
     fontSize: 16,
-    fontWeight: "500",
+    fontFamily: "Google-Sans-Bold",
+    includeFontPadding: false,
   },
 });

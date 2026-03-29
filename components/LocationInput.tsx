@@ -132,6 +132,9 @@ const styles = StyleSheet.create({
     // borderWidth: 1,
     // borderColor: "#ccc",
     color: "#000",
+    fontFamily: "Google-Sans-Regular",
+    includeFontPadding: false,
+
     boxShadow: "inset 0px 0px 5px 0px rgba(0, 0, 0, 0.3)",
   },
   button: {
@@ -148,5 +151,7 @@ const styles = StyleSheet.create({
     color: "#fff",
     fontWeight: "600",
     fontSize: 16,
+    fontFamily: "Google-Sans-Bold",
+    includeFontPadding: false,
   },
 });

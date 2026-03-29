@@ -1,6 +1,13 @@
 import { router } from "expo-router";
 import React from "react";
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import {
+  Image,
+  Pressable,
+  StatusBar,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 
 type Props = {};
 
@@ -11,11 +18,28 @@ const WelcomeScreen = (props: Props) => {
 
   return (
     <View style={styles.container}>
+      <StatusBar barStyle="dark-content" backgroundColor="#fff" />
+      <Image
+        source={require("../assets/images/welcome-bg.png")}
+        style={StyleSheet.absoluteFill}
+      />
       <View style={styles.logoContainer}>
         <Image
           source={require("../assets/images/logos/logo.png")}
           style={styles.logo}
         />
+        <Text
+          style={{
+            fontSize: 16,
+            color: "rgba(0, 0, 0, 0.7)",
+            textAlign: "left",
+            marginBottom: 32,
+            fontFamily: "Google-Sans-Regular",
+            includeFontPadding: false,
+          }}
+        >
+          Get cycling routes personalised to you.
+        </Text>
       </View>
       <Pressable style={styles.button} onPress={handlePress}>
         <Text style={styles.buttonText}>Get Started</Text>
@@ -31,18 +55,19 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    padding: 16,
+    padding: 18,
   },
   logoContainer: {
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: "flex-end",
+    alignItems: "flex-start",
     flex: 1,
+    marginBottom: 80,
+    width: "100%",
   },
   logo: {
-    width: 200,
-    height: 200,
-    resizeMode: "contain",
-    marginLeft: 25,
+    width: 220,
+    height: 100,
+    resizeMode: "cover",
   },
   button: {
     marginBottom: 40,
@@ -54,7 +79,8 @@ const styles = StyleSheet.create({
   buttonText: {
     color: "white",
     fontSize: 16,
-    fontWeight: "bold",
     textAlign: "center",
+    fontFamily: "Google-Sans-Bold",
+    includeFontPadding: false,
   },
 });
