@@ -1,5 +1,8 @@
 import { Alert } from "react-native";
-import { fetchMultipleRoutes } from "../../services/fetchRoutesService";
+import {
+  fetchMultipleRoutes,
+  geocodeAddress,
+} from "../../services/fetchRoutesService";
 import type { LatLng } from "../../types/Route";
 
 global.fetch = jest.fn();
@@ -86,4 +89,33 @@ test("propagates fetch errors", async () => {
   await expect(
     fetchMultipleRoutes(start, end, "Start", "End", "bike"),
   ).rejects.toThrow("Network error");
+});
+
+test("geocodeAddress returns first hit as LatLng", async () => {
+  (fetch as jest.Mock).mockResolvedValueOnce({
+    json: async () => ({
+      hits: [
+        {
+          point: { lat: 55.8642, lng: -4.2518 },
+        },
+      ],
+    }),
+  });
+
+  const result = await geocodeAddress("Glasgow City Centre");
+
+  expect(fetch).toHaveBeenCalledWith(
+    expect.stringContaining("geocode?q=Glasgow%20City%20Centre"),
+  );
+  expect(result).toEqual({ latitude: 55.8642, longitude: -4.2518 });
+});
+
+test("geocodeAddress returns null when no hits are returned", async () => {
+  (fetch as jest.Mock).mockResolvedValueOnce({
+    json: async () => ({ hits: [] }),
+  });
+
+  const result = await geocodeAddress("Unknown Place");
+
+  expect(result).toBeNull();
 });

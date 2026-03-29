@@ -68,9 +68,7 @@ export const RouteResultsProvider: React.FC<{ children: React.ReactNode }> = ({
 export const useRouteResultsContext = () => {
   const ctx = useContext(RouteResultsContext);
   if (!ctx) {
-    throw new Error(
-      "useRouteResultsContext must be used within RouteResultsProvider",
-    );
+    throw new Error("useRouteResultsContext is outside of its provider");
   }
   return ctx;
 };

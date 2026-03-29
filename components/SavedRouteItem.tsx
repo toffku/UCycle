@@ -19,7 +19,7 @@ const SavedRouteItem = ({ route }: Props) => {
 
   return (
     <TouchableOpacity style={styles.routeItem} onPress={handleViewSavedRoute}>
-      <View>
+      <View style={{ maxWidth: "70%" }}>
         <Text style={styles.routeName}>{route.name}</Text>
 
         <Text style={styles.routeLocations}>
@@ -52,19 +52,24 @@ const styles = StyleSheet.create({
     fontSize: 16,
     paddingBottom: 4,
     color: "#222",
-    fontWeight: "bold",
+    fontFamily: "Google-Sans-Bold",
+    includeFontPadding: false,
   },
   routeDistance: {
     fontSize: 14,
     color: "#666",
+    fontFamily: "Google-Sans-Regular",
+    includeFontPadding: false,
   },
   routeTime: {
     fontSize: 16,
-    fontWeight: "bold",
+    fontFamily: "Google-Sans-Bold",
+    includeFontPadding: false,
     color: "#1e90ff",
   },
   routeLocations: {
     color: "#555",
-    width: "80%",
+    fontFamily: "Google-Sans-Regular",
+    includeFontPadding: false,
   },
 });

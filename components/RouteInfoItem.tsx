@@ -1,16 +1,25 @@
+import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 type Props = {
   label: string;
   value: string;
+  iconName?: string;
 };
 
 const RouteInfoItem = (props: Props) => {
   return (
     <View style={styles.routeInfoItem}>
-      <Text style={styles.routeInfoLabel}>{props.label}</Text>
+      <MaterialCommunityIcons
+        name={props.iconName}
+        size={30}
+        // color="rgba(0, 0, 0, 0.0)"
+        color="#1e90ff"
+        // color="#fff"
+      />
       <Text style={styles.routeInfoValue}>{props.value}</Text>
+      <Text style={styles.routeInfoLabel}>{props.label}</Text>
     </View>
   );
 };
@@ -18,26 +27,6 @@ const RouteInfoItem = (props: Props) => {
 export default RouteInfoItem;
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 20,
-    backgroundColor: "#fff",
-  },
-  header: {
-    marginBottom: 28,
-  },
-  headerText: {
-    fontSize: 20,
-    fontWeight: "500",
-  },
-  routeNameInput: {
-    borderBottomWidth: 2,
-    borderColor: "#1e90ff",
-    padding: 10,
-    marginBottom: 20,
-    fontSize: 24,
-    fontWeight: "600",
-  },
   routeInfo: {
     marginBottom: 20,
     flexDirection: "row",
@@ -59,31 +48,31 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: 10,
   },
-  saveButtonText: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "bold",
-  },
-  cancelButton: {
-    padding: 15,
-    alignItems: "center",
-  },
-  cancelButtonText: {
-    color: "#555",
-    fontSize: 16,
-    fontWeight: "bold",
-  },
   routeInfoItem: {
-    marginBottom: 6,
+    // backgroundColor: "#1e90ff",
+    backgroundColor: "#f0f0f0",
+    justifyContent: "center",
+    alignItems: "center",
+
+    width: 100,
+    height: 100,
+    padding: 15,
+    borderRadius: 16,
   },
   routeInfoLabel: {
-    fontWeight: "600",
     fontSize: 11,
     color: "rgba(0, 0, 0, 0.5)",
+    fontFamily: "Google-Sans-Regular",
+    includeFontPadding: false,
   },
   routeInfoValue: {
+    // color: "#1e90ff",
+    color: "#000",
+    // color: "#fff",
+    marginTop: 5,
     fontSize: 16,
-    color: "#1e90ff",
+    fontFamily: "Google-Sans-Bold",
+    includeFontPadding: false,
   },
   viewButton: {
     borderColor: "#1e90ff",

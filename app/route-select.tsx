@@ -31,10 +31,12 @@ const RouteSelectScreen = () => {
           >
             <Ionicons
               name="chevron-back"
-              style={{ paddingTop: 2, paddingHorizontal: 3 }}
+              style={{ paddingHorizontal: 3, paddingBottom: 6 }}
               size={16}
             />
-            <Text style={{ fontWeight: 500, fontSize: 16 }}>Back</Text>
+            <Text style={{ fontFamily: "Google-Sans-Bold", fontSize: 16 }}>
+              Back
+            </Text>
           </TouchableOpacity>
           <Text style={styles.title}>Select a Route</Text>
         </View>
@@ -56,8 +58,9 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 22,
-    fontWeight: "600",
     marginBottom: 20,
     textAlign: "center",
+    fontFamily: "Google-Sans-Bold",
+    includeFontPadding: false,
   },
 });

@@ -57,10 +57,12 @@ const SearchLocationScreen = () => {
         >
           <Ionicons
             name="chevron-back"
-            style={{ paddingTop: 2, paddingHorizontal: 3 }}
+            style={{ paddingHorizontal: 3, paddingBottom: 6 }}
             size={16}
           />
-          <Text style={{ fontWeight: 500, fontSize: 16 }}>Back</Text>
+          <Text style={{ fontFamily: "Google-Sans-Bold", fontSize: 16 }}>
+            Back
+          </Text>
         </TouchableOpacity>
         <TextInput
           style={styles.input}
@@ -93,6 +95,8 @@ const styles = StyleSheet.create({
     padding: 20,
     borderRadius: 18,
     boxShadow: "0px 1px 6px 0px rgba(0, 0, 0, 0.4)",
+    fontFamily: "Google-Sans-Regular",
+    includeFontPadding: false,
   },
   button: {
     marginTop: 10,

@@ -77,9 +77,7 @@ export const SaveRoutesProvider: React.FC<{ children: React.ReactNode }> = ({
 export const useSaveRoutesContext = () => {
   const ctx = useContext(SaveRoutesContext);
   if (!ctx) {
-    throw new Error(
-      "useSaveRoutesContext must be used within SaveRoutesProvider",
-    );
+    throw new Error("useSaveRoutesContext is outside of its provider");
   }
   return ctx;
 };

@@ -103,6 +103,8 @@ const styles = StyleSheet.create({
     marginTop: 40,
     textAlign: "center",
     color: "#777",
+    fontFamily: "Google-Sans-Regular",
+    includeFontPadding: false,
   },
   duration: {
     padding: 10,

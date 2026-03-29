@@ -27,12 +27,15 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 16,
-    fontWeight: "600",
     color: "#000",
     marginBottom: 4,
+    fontFamily: "Google-Sans-Bold",
+    includeFontPadding: false,
   },
   text: {
     fontSize: 14,
     color: "#000",
+    fontFamily: "Google-Sans-Regular",
+    includeFontPadding: false,
   },
 });
