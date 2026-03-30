@@ -1,4 +1,5 @@
 import { RouteOption } from "@/types/Route";
+import { formatElevation, formatTime } from "@/utils/format";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
@@ -38,7 +39,7 @@ const RouteSelectListItem = ({
 
         <View style={styles.routeDetails}>
           <Text style={styles.routeDetailsTime}>
-            {Math.round(item.duration / 60)} min
+            {formatTime(item.duration / 60)}
           </Text>
           <Text style={styles.routeDetailsText}>
             {(item.distance / 1000).toFixed(1)} km
@@ -51,7 +52,7 @@ const RouteSelectListItem = ({
               style={{ paddingTop: 4, paddingRight: 3 }}
             />
             <Text style={styles.routeDetailsText}>
-              {Math.round(item.elevationGain)} m
+              {formatElevation(item.elevationGain)}
             </Text>
           </View>
         </View>
