@@ -59,7 +59,7 @@ To clone and run this application, you will need:
 
 ```bash
 git clone https://github.com/toffku/UCycle.git
-cd cycle-route-proto-1
+cd ucycle
 ```
 
 ### Install dependencies
