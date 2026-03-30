@@ -53,10 +53,9 @@ const styles = StyleSheet.create({
     backgroundColor: "#f0f0f0",
     justifyContent: "center",
     alignItems: "center",
-
     width: 100,
     height: 100,
-    padding: 15,
+    padding: 5,
     borderRadius: 16,
   },
   routeInfoLabel: {
@@ -70,6 +69,7 @@ const styles = StyleSheet.create({
     color: "#000",
     // color: "#fff",
     marginTop: 5,
+    textAlign: "center",
     fontSize: 16,
     fontFamily: "Google-Sans-Bold",
     includeFontPadding: false,

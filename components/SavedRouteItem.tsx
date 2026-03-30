@@ -1,4 +1,5 @@
 import { SavedRoute } from "@/types/Route";
+import { formatTime } from "@/utils/format";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
 import React from "react";
@@ -9,7 +10,7 @@ type Props = {
 };
 
 const SavedRouteItem = ({ route }: Props) => {
-  const minutes = Math.round(route.duration / 60);
+  const time = formatTime(route.duration / 60);
   const handleViewSavedRoute = () => {
     router.push({
       pathname: "/viewRoute-modal",
@@ -30,7 +31,7 @@ const SavedRouteItem = ({ route }: Props) => {
           {route.endLabel}
         </Text>
       </View>
-      <Text style={styles.routeTime}>{minutes} min</Text>
+      <Text style={styles.routeTime}>{time}</Text>
     </TouchableOpacity>
   );
 };

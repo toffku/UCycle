@@ -4,6 +4,7 @@ import { useRouteResultsContext } from "@/context/RouteResultsContext";
 import { useSaveRoutesContext } from "@/context/SaveRoutesContext";
 import { saveRoute } from "@/services/routeStorage";
 import { createSavedRoute } from "@/services/saveRouteFactory";
+import { formatElevation, formatSurfaceType, formatTime } from "@/utils/format";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
 import { useState } from "react";
@@ -35,10 +36,10 @@ export default function Modal() {
   }
 
   const distanceKm = (selectedRoute.distance / 1000).toFixed(1);
-  const elevation = Math.round(selectedRoute.elevationGain);
+  const elevation = formatElevation(selectedRoute.elevationGain);
+  const time = formatTime(selectedRoute.duration / 60);
   const score = Math.round(selectedRoute.score * 85 + 15);
-  const minutes = Math.round(selectedRoute.duration / 60);
-  const surface = selectedRoute.surfaceType;
+  const surface = formatSurfaceType(selectedRoute.surfaceType);
 
   const handleViewRoute = () => {
     router.push("/(tabs)/map");
@@ -104,15 +105,11 @@ export default function Modal() {
               label="Distance"
               value={`${distanceKm} km`}
             />
-            <RouteInfoItem
-              iconName="clock"
-              label="Time"
-              value={`${minutes} min`}
-            />
+            <RouteInfoItem iconName="clock" label="Time" value={time} />
             <RouteInfoItem
               iconName="slope-uphill"
               label="Elevation"
-              value={`${elevation} m`}
+              value={elevation}
             />
             <RouteInfoItem
               iconName="road-variant"

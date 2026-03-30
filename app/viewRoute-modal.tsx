@@ -1,6 +1,7 @@
 import RouteInfoItem from "@/components/RouteInfoItem";
 import { useRouteResultsContext } from "@/context/RouteResultsContext";
 import { useSaveRoutesContext } from "@/context/SaveRoutesContext";
+import { formatElevation, formatSurfaceType, formatTime } from "@/utils/format";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { router, useLocalSearchParams } from "expo-router";
@@ -57,8 +58,8 @@ export default function ViewRouteModal() {
   }
 
   const distanceKm = (selectedSavedRoute.distance / 1000).toFixed(1);
-  const elevation = Math.round(selectedSavedRoute.elevationGain);
-  const minutes = Math.round(selectedSavedRoute.duration / 60);
+  const elevation = formatElevation(selectedSavedRoute.elevationGain);
+  const time = formatTime(selectedSavedRoute.duration / 60);
   const score = Math.round(selectedSavedRoute.score * 85 + 15);
 
   return (
@@ -83,16 +84,16 @@ export default function ViewRouteModal() {
           label="Distance"
           value={`${distanceKm} km`}
         />
-        <RouteInfoItem iconName="clock" label="Time" value={`${minutes} min`} />
+        <RouteInfoItem iconName="clock" label="Time" value={time} />
         <RouteInfoItem
           iconName="slope-uphill"
           label="Elevation"
-          value={`${elevation} m`}
+          value={elevation}
         />
         <RouteInfoItem
           iconName="road-variant"
           label="Surface"
-          value={selectedSavedRoute.surfaceType}
+          value={formatSurfaceType(selectedSavedRoute.surfaceType)}
         />
         <RouteInfoItem
           iconName="speedometer"
