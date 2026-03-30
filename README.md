@@ -1,11 +1,12 @@
 ﻿---
-# UCycle – Documentation
+# UCycle
 
 ## Introduction
 
 UCycle is a cycling route planner mobile application built with **Expo** and **React Native**.
 
 The purpose of this technical documentation is to support future development by describing the project structure, responsibilities of key modules, data flow, and common maintenance tasks.
+
 ---
 
 ## Features
